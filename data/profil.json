@@ -1,0 +1,10 @@
+{
+  "navn": "Sander",
+  "rolle": "Maskinlæringsingeniør",
+  "intro": "Bachelor i dataingeniør og master i maskinlæring. Jeg bygger ett lite prosjekt hver dag med et nytt verktøy, og ett større ML-prosjekt hver uke – fra forskning og modeller til apper og MLOps.",
+  "github": "Shreeew",
+  "lenker": [
+    { "tekst": "GitHub", "url": "https://github.com/Shreeew" },
+    { "tekst": "Daily builds", "url": "https://github.com/Shreeew/daily-builds" }
+  ]
+}

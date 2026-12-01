@@ -1,0 +1,11 @@
+[
+  {
+    "_kommentar": "Håndplukkede prosjekter som alltid vises øverst, f.eks. masteroppgaven. Slett denne kommentaren og fyll inn. Repoer med GitHub-topic 'portfolio' hentes automatisk i tillegg.",
+    "title": "Masteroppgave i maskinlæring",
+    "description": "Kort beskrivelse av problemet, metoden og resultatet.",
+    "url": "https://github.com/Shreeew/INF399-Public",
+    "demo": "",
+    "tags": ["forskning"],
+    "tools": ["PyTorch"]
+  }
+]
