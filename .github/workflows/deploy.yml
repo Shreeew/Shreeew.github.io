@@ -1,10 +1,13 @@
 name: Bygg og publiser porteføljen
 
+# Satt på pause mens repoet er privat (Pages krever offentlig repo på gratisplanen).
+# Når du vil ha siden på nett: gjør repoet offentlig, slå på Pages (Source: GitHub Actions)
+# og fjern kommentartegnene foran push og schedule under.
 on:
-  push:
-    branches: [main]
-  schedule:
-    - cron: "17 */6 * * *"   # hver 6. time, så nye daily builds og repoer dukker opp av seg selv
+  # push:
+  #   branches: [main]
+  # schedule:
+  #   - cron: "17 */6 * * *"   # hver 6. time, så nye daily builds og repoer dukker opp av seg selv
   workflow_dispatch:
 
 permissions:
