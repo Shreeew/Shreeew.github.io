@@ -1,0 +1,10 @@
+{
+  "name": "Sander",
+  "role": "Machine Learning Engineer",
+  "intro": "BSc in computer engineering and MSc in machine learning. I build one small project every day with a new tool, and one bigger ML project every week – from research and models to apps and MLOps.",
+  "github": "Shreeew",
+  "links": [
+    { "text": "GitHub", "url": "https://github.com/Shreeew" },
+    { "text": "Daily builds", "url": "https://github.com/Shreeew/daily-builds" }
+  ]
+}

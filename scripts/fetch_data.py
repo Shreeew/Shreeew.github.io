@@ -1,10 +1,10 @@
-"""Henter prosjektdata til porteføljesiden. Kjøres av GitHub Actions før deploy.
+"""Fetches project data for the portfolio site. Run by GitHub Actions before deploy.
 
-- data/repos.json: offentlige repoer til brukeren som har GitHub-topic "portfolio".
-- data/daily.json: index.json fra daily-builds-repoet.
+- data/repos.json: the user's public repos that have the GitHub topic "portfolio".
+- data/daily.json: index.json from the daily-builds repo.
 
-Bare standardbiblioteket, slik at det kjører uten installasjon. Hvis noe feiler,
-beholdes forrige fil, slik at siden aldri blir tom.
+Standard library only, so it runs without installing anything. If something fails,
+the previous file is kept, so the site is never empty.
 """
 from __future__ import annotations
 
@@ -14,14 +14,14 @@ import sys
 import urllib.request
 from pathlib import Path
 
-ROT = Path(__file__).resolve().parent.parent
-DATA = ROT / "data"
-BRUKER = os.environ.get("GH_USER", "Shreeew")
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+USER = os.environ.get("GH_USER", "Shreeew")
 DAILY_REPO = os.environ.get("DAILY_REPO", "daily-builds")
 TOPIC = os.environ.get("PORTFOLIO_TOPIC", "portfolio")
 
 
-def hent(url: str):
+def fetch(url: str):
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "portfolio-builder"}
     token = os.environ.get("GITHUB_TOKEN")
     if token and "api.github.com" in url:
@@ -31,20 +31,20 @@ def hent(url: str):
 
 
 def repos() -> list[dict]:
-    alle, side = [], 1
+    all_repos, page = [], 1
     while True:
-        batch = hent(
-            f"https://api.github.com/users/{BRUKER}/repos?per_page=100&page={side}&sort=pushed"
+        batch = fetch(
+            f"https://api.github.com/users/{USER}/repos?per_page=100&page={page}&sort=pushed"
         )
-        alle += batch
+        all_repos += batch
         if len(batch) < 100:
             break
-        side += 1
-    ut = []
-    for r in alle:
+        page += 1
+    out = []
+    for r in all_repos:
         if r.get("fork") or r.get("archived") or TOPIC not in r.get("topics", []):
             continue
-        ut.append(
+        out.append(
             {
                 "title": r["name"],
                 "repo": r["name"],
@@ -57,27 +57,27 @@ def repos() -> list[dict]:
                 "pushed_at": r.get("pushed_at", ""),
             }
         )
-    return ut
+    return out
 
 
 def daily() -> list[dict]:
-    url = f"https://raw.githubusercontent.com/{BRUKER}/{DAILY_REPO}/main/index.json"
-    data = hent(url)
+    url = f"https://raw.githubusercontent.com/{USER}/{DAILY_REPO}/main/index.json"
+    data = fetch(url)
     for d in data:
-        d["url"] = f"https://github.com/{BRUKER}/{DAILY_REPO}/tree/main/{d['path']}"
+        d["url"] = f"https://github.com/{USER}/{DAILY_REPO}/tree/main/{d['path']}"
     return data
 
 
-def skriv(navn: str, funksjon) -> None:
+def write(name: str, func) -> None:
     try:
-        data = funksjon()
-    except Exception as e:  # nettverk, 404 (privat repo), rate limit ...
-        print(f"Advarsel: kunne ikke hente {navn}: {e}. Beholder forrige versjon.", file=sys.stderr)
+        data = func()
+    except Exception as e:  # network, 404 (private repo), rate limit ...
+        print(f"Warning: could not fetch {name}: {e}. Keeping the previous version.", file=sys.stderr)
         return
-    (DATA / navn).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"{navn}: {len(data)} oppføringer")
+    (DATA / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"{name}: {len(data)} entries")
 
 
 if __name__ == "__main__":
-    skriv("repos.json", repos)
-    skriv("daily.json", daily)
+    write("repos.json", repos)
+    write("daily.json", daily)
