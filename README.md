@@ -1,28 +1,28 @@
 # Shreeew.github.io
 
-Porteføljesiden min: **https://sanderbraastad.no** (også https://shreeew.github.io, som sender videre)
+My portfolio site: **https://sanderbraastad.no** (also https://shreeew.github.io, which redirects)
 
-Siden er ren HTML/CSS/JS uten byggesteg, så den kan redigeres rett fra iPaden på github.com eller i Codespaces.
+The site is plain HTML/CSS/JS with no build step, so it can be edited straight from the iPad on github.com or in Codespaces.
 
-## Hvordan prosjekter havner på siden
+## How projects end up on the site
 
-| Kilde | Hvordan | Fil |
+| Source | How | File |
 |---|---|---|
-| **Ukesprosjekter / egne repoer** | Legg til GitHub-topic `portfolio` på repoet (tannhjulet ved "About"). Andre topics blir merkelapper og styrer filtrene (`ml`, `forskning`, `llm`, `app`, `web`, `mlops` ...). Repo-beskrivelsen blir teksten, og "Website"-feltet blir demo-knappen. | `data/repos.json` (auto) |
-| **Daily builds** | Hentes fra `index.json` i [daily-builds](https://github.com/Shreeew/daily-builds). | `data/daily.json` (auto) |
-| **Håndplukkede** | Rediger for hånd, vises alltid øverst. Fint for masteroppgaven eller prosjekter som ikke er egne repoer. | `data/utvalgte.json` |
-| **Om meg** | Navn, intro og lenker. | `data/profil.json` |
+| **Weekly projects / own repos** | Add the GitHub topic `portfolio` to the repo (the gear icon next to "About"). Other topics become tags and drive the filters (`ml`, `research`, `llm`, `app`, `web`, `mlops` ...). The repo description becomes the text, and the "Website" field becomes the demo button. | `data/repos.json` (auto) |
+| **Daily builds** | Fetched from `index.json` in [daily-builds](https://github.com/Shreeew/daily-builds). | `data/daily.json` (auto) |
+| **Featured** | Edited by hand, always shown first. Good for the master's thesis or projects that aren't their own repos. | `data/featured.json` |
+| **About me** | Name, intro and links. | `data/profile.json` |
 
-GitHub Actions (`.github/workflows/deploy.yml`) henter dataene og publiserer siden ved hver push, hver 6. time, og når du trykker "Run workflow".
+GitHub Actions (`.github/workflows/deploy.yml`) fetches the data and publishes the site on every push, every 6 hours, and when you press "Run workflow".
 
-## Oppsett (én gang)
-1. Repoet må være **offentlig** (GitHub Pages er gratis bare for offentlige repoer).
+## Setup (once)
+1. The repo must be **public** (GitHub Pages is free only for public repos).
 2. Settings → Pages → Source: **GitHub Actions**.
-3. Actions → "Bygg og publiser porteføljen" → Run workflow.
-4. Eget domene: Settings → Pages → Custom domain: `sanderbraastad.no`, og huk av Enforce HTTPS når sertifikatet er klart. DNS hos registraren: A-poster for `@` til 185.199.108.153, 185.199.109.153, 185.199.110.153 og 185.199.111.153, og CNAME for `www` til `shreeew.github.io`. Når Pages publiseres med GitHub Actions, er det innstillingen i Settings som gjelder. `CNAME`-filen er med for ordens skyld.
+3. Actions → "Build and publish the portfolio" → Run workflow.
+4. Custom domain: Settings → Pages → Custom domain: `sanderbraastad.no`, and tick Enforce HTTPS once the certificate is ready. DNS at the registrar: A records for `@` to 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153, and a CNAME for `www` to `shreeew.github.io`. When Pages is published with GitHub Actions, the Settings value is what counts. The `CNAME` file is included for completeness.
 
-## Kjøre lokalt
+## Run locally
 ```bash
-python scripts/hent_data.py      # valgfritt: oppdater data/
-python -m http.server 8000       # åpne http://localhost:8000
+python scripts/fetch_data.py     # optional: refresh data/
+python -m http.server 8000       # open http://localhost:8000
 ```

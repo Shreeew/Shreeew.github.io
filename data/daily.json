@@ -1,7 +1,95 @@
 [
   {
-    "slug": "2026-12-01-clip-i-nettleseren",
-    "title": "CLIP i nettleseren – bildeklassifisering uten server",
+    "slug": "2026-12-08-olkompass",
+    "title": "Ølkompass – a compass that points to the cheapest beer",
+    "date": "2026-12-08",
+    "tools": [
+      "Geolocation API",
+      "DeviceOrientation API",
+      "SVG",
+      "PWA",
+      "SvelteKit devalue",
+      "Kartverket address API",
+      "GitHub Actions"
+    ],
+    "tags": [
+      "web",
+      "app",
+      "data"
+    ],
+    "status": "in-progress",
+    "demo": "https://shreeew.github.io/daily-builds-public/olkompass/",
+    "summary": "A mobile app that looks like a compass and points to the best beer nearby, with prices from pilsguiden.no and a dedicated Guinness mode.",
+    "path": "days/2026-12-08-olkompass",
+    "url": "https://github.com/Shreeew/daily-builds/tree/main/days/2026-12-08-olkompass"
+  },
+  {
+    "slug": "2026-12-01-rag-agent-over-fresh-arxiv-papers",
+    "title": "RAG agent over fresh arXiv papers",
+    "date": "2026-12-01",
+    "tools": [
+      "ONNX Runtime",
+      "all-MiniLM-L6-v2",
+      "BM25",
+      "pypdf",
+      "Claude API"
+    ],
+    "tags": [
+      "ml",
+      "nlp",
+      "rag"
+    ],
+    "status": "done",
+    "demo": "",
+    "summary": "Question answering with citations over 371 ML papers from November 2026, with local embeddings on CPU without PyTorch and an honest evaluation of the retrieval.",
+    "path": "days/2026-12-01-rag-agent-over-fresh-arxiv-papers",
+    "url": "https://github.com/Shreeew/daily-builds/tree/main/days/2026-12-01-rag-agent-over-fresh-arxiv-papers"
+  },
+  {
+    "slug": "2026-12-01-norgpt-on-cpu",
+    "title": "NorGPT – a small GPT trained from scratch on Norwegian",
+    "date": "2026-12-01",
+    "tools": [
+      "PyTorch",
+      "nanoGPT architecture",
+      "matplotlib"
+    ],
+    "tags": [
+      "ml",
+      "nlp",
+      "transformer"
+    ],
+    "status": "done",
+    "demo": "",
+    "summary": "Three character-level transformers (0.4M–4.8M parameters) trained from scratch on Norwegian Bokmål on 4 CPU cores, with a scaling analysis against n-gram baselines.",
+    "path": "days/2026-12-01-norgpt-on-cpu",
+    "url": "https://github.com/Shreeew/daily-builds/tree/main/days/2026-12-01-norgpt-on-cpu"
+  },
+  {
+    "slug": "2026-12-01-mlops-pipeline-with-optuna-and-mlflow",
+    "title": "MLOps pipeline with Optuna and MLflow",
+    "date": "2026-12-01",
+    "tools": [
+      "Optuna",
+      "MLflow",
+      "FastAPI",
+      "scikit-learn",
+      "GitHub Actions"
+    ],
+    "tags": [
+      "ml",
+      "mlops",
+      "tabular"
+    ],
+    "status": "done",
+    "demo": "",
+    "summary": "End-to-end MLOps on CPU with hyperparameter search in Optuna, tracking and a model registry in MLflow, a quality gate for the \"champion\", FastAPI serving and CI, plus a report on which parameters actually mattered.",
+    "path": "days/2026-12-01-mlops-pipeline-with-optuna-and-mlflow",
+    "url": "https://github.com/Shreeew/daily-builds/tree/main/days/2026-12-01-mlops-pipeline-with-optuna-and-mlflow"
+  },
+  {
+    "slug": "2026-12-01-clip-in-the-browser",
+    "title": "CLIP in the browser – image classification without a server",
     "date": "2026-12-01",
     "tools": [
       "Transformers.js",
@@ -14,10 +102,10 @@
       "computer-vision",
       "on-device"
     ],
-    "status": "planlagt",
+    "status": "planned",
     "demo": "",
-    "summary": "Zero-shot bildeklassifisering med CLIP som kjører helt lokalt i nettleseren (også på iPad), med egne etiketter og kamerabilde.",
-    "path": "days/2026-12-01-clip-i-nettleseren",
-    "url": "https://github.com/Shreeew/daily-builds/tree/main/days/2026-12-01-clip-i-nettleseren"
+    "summary": "Zero-shot image classification with CLIP running fully locally in the browser (iPad included), with your own labels and camera photos.",
+    "path": "days/2026-12-01-clip-in-the-browser",
+    "url": "https://github.com/Shreeew/daily-builds/tree/main/days/2026-12-01-clip-in-the-browser"
   }
 ]

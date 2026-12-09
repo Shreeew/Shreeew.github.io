@@ -1,13 +1,13 @@
-name: Bygg og publiser porteføljen
+name: Build and publish the portfolio
 
-# Satt på pause mens repoet er privat (Pages krever offentlig repo på gratisplanen).
-# Når du vil ha siden på nett: gjør repoet offentlig, slå på Pages (Source: GitHub Actions)
-# og fjern kommentartegnene foran push og schedule under.
+# Paused while the repo is private (Pages requires a public repo on the free plan).
+# To put the site online: make the repo public, enable Pages (Source: GitHub Actions)
+# and uncomment push and schedule below.
 on:
   # push:
   #   branches: [main]
   # schedule:
-  #   - cron: "17 */6 * * *"   # hver 6. time, så nye daily builds og repoer dukker opp av seg selv
+  #   - cron: "17 */6 * * *"   # every 6 hours, so new daily builds and repos show up on their own
   workflow_dispatch:
 
 permissions:
@@ -20,18 +20,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  bygg:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Hent prosjektdata
+      - name: Fetch project data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/hent_data.py
-      - name: Sett sammen nettstedet
+        run: python scripts/fetch_data.py
+      - name: Assemble the site
         run: |
           mkdir _site
           cp -r index.html assets data CNAME _site/
@@ -42,7 +42,7 @@ jobs:
           path: _site
 
   deploy:
-    needs: bygg
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages

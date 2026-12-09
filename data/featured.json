@@ -1,0 +1,11 @@
+[
+  {
+    "_comment": "Hand-picked projects that are always shown first, e.g. the master's thesis. Delete this comment and fill in. Repos with the GitHub topic 'portfolio' are fetched automatically as well.",
+    "title": "Master's thesis in machine learning",
+    "description": "Short description of the problem, the method and the result.",
+    "url": "https://github.com/Shreeew/INF399-Public",
+    "demo": "",
+    "tags": ["research"],
+    "tools": ["PyTorch"]
+  }
+]
