@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "2026-12-01-clip-i-nettleseren",
+    "title": "CLIP i nettleseren – bildeklassifisering uten server",
+    "date": "2026-12-01",
+    "tools": [
+      "Transformers.js",
+      "WebGPU",
+      "CLIP"
+    ],
+    "tags": [
+      "ml",
+      "web",
+      "computer-vision",
+      "on-device"
+    ],
+    "status": "planlagt",
+    "demo": "",
+    "summary": "Zero-shot bildeklassifisering med CLIP som kjører helt lokalt i nettleseren (også på iPad), med egne etiketter og kamerabilde.",
+    "path": "days/2026-12-01-clip-i-nettleseren",
+    "url": "https://github.com/Shreeew/daily-builds/tree/main/days/2026-12-01-clip-i-nettleseren"
+  }
+]

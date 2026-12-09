@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sander – maskinlæring og daglige builds</title>
+  <meta name="description" content="Portefølje med ML-prosjekter, apper og daglige eksperimenter med nye verktøy.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="kicker mono" id="rolle">Maskinlæringsingeniør</p>
+      <h1 id="navn">Sander</h1>
+      <p class="intro" id="intro"></p>
+      <nav class="lenker" id="lenker"></nav>
+      <dl class="stats" id="stats"></dl>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="h-prosjekter">
+      <div class="seksjon-topp">
+        <h2 id="h-prosjekter">Prosjekter</h2>
+        <div class="filtre" id="filtre" role="group" aria-label="Filtrer etter tema"></div>
+      </div>
+      <div class="grid" id="prosjekter"></div>
+      <p class="tom" id="prosjekter-tom" hidden>Ingen prosjekter i denne kategorien ennå.</p>
+    </section>
+
+    <section aria-labelledby="h-daily">
+      <div class="seksjon-topp">
+        <h2 id="h-daily">Daily builds</h2>
+        <p class="under">Ett nytt verktøy hver dag, 1–2 timer, dokumentert.</p>
+      </div>
+      <ol class="tidslinje" id="daily"></ol>
+      <p class="tom" id="daily-tom" hidden>Første build kommer snart.</p>
+    </section>
+  </main>
+
+  <footer class="wrap fot mono">
+    Oppdateres automatisk fra GitHub · <a href="https://github.com/Shreeew/Shreeew.github.io">kildekode</a>
+  </footer>
+
+  <script src="assets/app.js" type="module"></script>
+</body>
+</html>

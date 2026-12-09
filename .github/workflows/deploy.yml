@@ -1,0 +1,52 @@
+name: Bygg og publiser porteføljen
+
+# Satt på pause mens repoet er privat (Pages krever offentlig repo på gratisplanen).
+# Når du vil ha siden på nett: gjør repoet offentlig, slå på Pages (Source: GitHub Actions)
+# og fjern kommentartegnene foran push og schedule under.
+on:
+  # push:
+  #   branches: [main]
+  # schedule:
+  #   - cron: "17 */6 * * *"   # hver 6. time, så nye daily builds og repoer dukker opp av seg selv
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  bygg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hent prosjektdata
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/hent_data.py
+      - name: Sett sammen nettstedet
+        run: |
+          mkdir _site
+          cp -r index.html assets data CNAME _site/
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: bygg
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

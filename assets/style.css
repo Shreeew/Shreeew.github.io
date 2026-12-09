@@ -1,0 +1,115 @@
+:root {
+  --bg: #0d1016;
+  --flate: #151a23;
+  --flate-2: #1c2330;
+  --linje: #273041;
+  --tekst: #e6e9ef;
+  --dempet: #94a0b4;
+  --aksent: #7cc4ff;
+  --aksent-2: #b69cff;
+  --ok: #6fdc8c;
+  --wip: #ffcf5c;
+  --radius: 14px;
+  --sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f7f8fa;
+    --flate: #ffffff;
+    --flate-2: #f0f2f6;
+    --linje: #dfe3ea;
+    --tekst: #151a23;
+    --dempet: #5b667a;
+    --aksent: #0a6cc2;
+    --aksent-2: #6a4fd1;
+    --ok: #1d8a3e;
+    --wip: #a66d00;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--tekst);
+  font: 16px/1.6 var(--sans);
+}
+a { color: var(--aksent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.mono { font-family: var(--mono); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* Hero */
+.hero {
+  padding: 72px 0 40px;
+  background:
+    radial-gradient(800px 300px at 10% -10%, color-mix(in srgb, var(--aksent) 18%, transparent), transparent),
+    radial-gradient(600px 300px at 90% 0%, color-mix(in srgb, var(--aksent-2) 16%, transparent), transparent);
+  border-bottom: 1px solid var(--linje);
+}
+.kicker { color: var(--aksent); margin: 0 0 8px; font-size: 14px; letter-spacing: .04em; }
+h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.1; margin: 0 0 16px; }
+.intro { max-width: 680px; color: var(--dempet); font-size: 18px; margin: 0 0 20px; }
+.lenker { display: flex; gap: 10px; flex-wrap: wrap; }
+.lenker a {
+  border: 1px solid var(--linje); background: var(--flate);
+  padding: 8px 14px; border-radius: 999px; font-size: 14px; color: var(--tekst);
+}
+.lenker a:hover { border-color: var(--aksent); text-decoration: none; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 32px 0 0; }
+.stats div { background: var(--flate); border: 1px solid var(--linje); border-radius: var(--radius); padding: 14px 16px; }
+.stats dt { color: var(--dempet); font-size: 13px; }
+.stats dd { margin: 0; font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Seksjoner */
+section { padding: 48px 0 8px; }
+.seksjon-topp { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+h2 { margin: 0; font-size: 26px; }
+.under { margin: 0; color: var(--dempet); }
+.tom { color: var(--dempet); }
+
+.filtre { display: flex; gap: 6px; flex-wrap: wrap; }
+.filtre button {
+  font: 13px var(--mono); color: var(--dempet); background: transparent;
+  border: 1px solid var(--linje); border-radius: 999px; padding: 6px 12px; cursor: pointer;
+}
+.filtre button[aria-pressed="true"] { color: var(--bg); background: var(--aksent); border-color: var(--aksent); }
+
+/* Kort */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.kort {
+  background: var(--flate); border: 1px solid var(--linje); border-radius: var(--radius);
+  padding: 20px; display: flex; flex-direction: column; gap: 10px;
+  transition: border-color .15s, transform .15s;
+}
+.kort:hover { border-color: var(--aksent); transform: translateY(-2px); }
+.kort h3 { margin: 0; font-size: 18px; text-transform: none; }
+.kort p { margin: 0; color: var(--dempet); font-size: 15px; flex: 1; }
+.meta { display: flex; gap: 12px; color: var(--dempet); font-size: 13px; }
+.knapper { display: flex; gap: 14px; font-size: 14px; }
+
+.tags { display: flex; gap: 6px; flex-wrap: wrap; padding: 0; margin: 0; list-style: none; }
+.tags li { font: 12px var(--mono); background: var(--flate-2); border: 1px solid var(--linje); border-radius: 6px; padding: 2px 8px; color: var(--tekst); }
+
+/* Tidslinje */
+.tidslinje { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--linje); }
+.tidslinje > li { position: relative; padding: 0 0 22px 22px; }
+.tidslinje > li::before {
+  content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--bg); border: 2px solid var(--dempet);
+}
+.tidslinje > li[data-status="ferdig"]::before { border-color: var(--ok); background: var(--ok); }
+.tidslinje > li[data-status="påbegynt"]::before { border-color: var(--wip); }
+.tidslinje time { font: 13px var(--mono); color: var(--dempet); }
+.tidslinje h3 { margin: 2px 0 4px; font-size: 17px; }
+.tidslinje p { margin: 0 0 8px; color: var(--dempet); font-size: 15px; max-width: 720px; }
+.status { font: 12px var(--mono); margin-left: 8px; }
+.status.ferdig { color: var(--ok); }
+.status.påbegynt { color: var(--wip); }
+.status.planlagt { color: var(--dempet); }
+
+.fot { color: var(--dempet); font-size: 13px; padding: 40px 20px 60px; }
