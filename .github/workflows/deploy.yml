@@ -33,7 +33,9 @@ jobs:
           mkdir _site
           # The front page plus the published apps. The full portfolio lives in
           # portfolio.html, assets/ and data/ and is not published for now.
-          cp -r index.html CNAME logos olkompass fargeblindspill runesegl fuglesang golf _site/
+          cp -r index.html CNAME logos olkompass colorblind runeseal birdsong golf _site/
+          # Redirects from the old Norwegian paths, so existing links still work.
+          cp -r fargeblindspill fuglesang runesegl _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

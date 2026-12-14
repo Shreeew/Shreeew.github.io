@@ -4,6 +4,7 @@ import {
 } from './game.js';
 import { colour, melSpectrogram } from './spectrogram.js';
 
+// Storage keys keep the app's original name ("fuglesang"), so saved stats survive the rename.
 const STATS_KEY = 'fuglesang:stats';
 const PAIR_COLOURS = ['#d0652f', '#2f6fd0', '#a53fa0', '#23875a', '#b08a12'];
 const $ = (id) => document.getElementById(id);

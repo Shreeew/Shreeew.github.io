@@ -4,6 +4,7 @@ import {
 } from './plate.js';
 
 const NOTHING = '–'; // stored answer for "I see nothing"
+// Storage keys keep the app's original name ("fargeblind"), so saved stats survive the rename.
 const STATS_KEY = 'fargeblind:stats';
 const BEST_KEY = 'fargeblind:endless-best';
 const $ = (id) => document.getElementById(id);

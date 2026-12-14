@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f3f1e8" />
+  <title>Birdsong – today's birds</title>
+  <meta name="description" content="A daily game: listen to five bird sounds and match each one to the right bird. Same birds for everyone, a new round every day." />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>Birdsong <span id="day-number"></span></h1>
+    <button id="help-open" class="icon-btn" type="button" aria-label="How to play">?</button>
+  </header>
+
+  <main>
+    <section id="game">
+      <div class="hud">
+        <span id="lives" class="lives"></span>
+        <p id="status" class="status" aria-live="polite">Tap a sound to hear it.</p>
+      </div>
+
+      <h2 class="label">The sounds</h2>
+      <ol id="sounds" class="sounds"></ol>
+
+      <h2 class="label">The birds</h2>
+      <ul id="photos" class="photos"></ul>
+
+      <div id="out-of-lives" class="panel" hidden>
+        <p><strong>Out of lives.</strong> You can keep playing for fun, or see the answers.</p>
+        <div class="row">
+          <button id="continue" type="button">Keep playing</button>
+          <button id="reveal" class="primary" type="button">Show answers</button>
+        </div>
+      </div>
+      <button id="reveal-late" class="link-btn" type="button" hidden>Show answers</button>
+      <p id="loading" class="hint">Loading sounds …</p>
+    </section>
+
+    <section id="result" class="result" hidden>
+      <h2 id="result-title"></h2>
+      <p id="result-squares" class="squares"></p>
+      <p id="result-lives" class="hint"></p>
+      <button id="share" class="primary" type="button">Share result</button>
+      <p id="share-status" class="hint" aria-live="polite"></p>
+      <ol id="result-list" class="result-list"></ol>
+      <dl class="stats">
+        <div><dt>Played</dt><dd id="stat-played">0</dd></div>
+        <div><dt>Day streak</dt><dd id="stat-streak">0</dd></div>
+        <div><dt>Average</dt><dd id="stat-avg">–</dd></div>
+      </dl>
+      <p class="hint">New birds in <span id="countdown"></span></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Sounds and photos from Wikimedia Commons, under free licences.
+    <button id="credits-open" class="link-btn" type="button">See sources</button>
+  </footer>
+
+  <dialog id="help">
+    <h2>How to play</h2>
+    <p>Every day, everyone gets the same five birds. You hear five sounds and see five photos. Match each sound to the right bird.</p>
+    <p>Tap a sound to hear it, then tap the bird you think it is. You can also press 1–5 on the keyboard.</p>
+    <p>You have three lives. A wrong guess costs one. When they are gone, you can keep playing or see the answers.</p>
+    <p><strong>The picture on each sound</strong> is a spectrogram: time runs left to right, pitch goes up, and bright colour means loud. An owl gives low, calm stripes. A tit gives short, high dots.</p>
+    <form method="dialog"><button class="primary">Got it</button></form>
+  </dialog>
+
+  <dialog id="credits">
+    <h2>Sources</h2>
+    <p class="hint">All sounds and photos are from Wikimedia Commons. The sounds have been trimmed and the photos made smaller.</p>
+    <ul id="credits-list" class="credits-list"></ul>
+    <form method="dialog"><button class="primary">Close</button></form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

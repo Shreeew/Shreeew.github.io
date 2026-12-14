@@ -1,4 +1,4 @@
-// The hole collection for Dagens runde: classic golf-architecture "template
+// The hole collection for Daily Round: classic golf-architecture "template
 // holes", each a small function that builds one hole in a local frame (tee
 // at (0, 0), played towards negative y). Every template is varied with a seed
 // and sometimes mirrored, giving 81 holes. Each day plays 9 of them.

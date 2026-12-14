@@ -505,4 +505,4 @@ new ResizeObserver(() => updateViewBox()).observe(svg);
 loadSet(setFromHash());
 
 // For testing and for the curious in the console
-window.runesegl = { get state() { return state; }, solve, shuffle };
+window.runeseal = { get state() { return state; }, solve, shuffle };
