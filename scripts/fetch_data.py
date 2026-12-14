@@ -1,7 +1,8 @@
 """Fetches project data for the portfolio site. Run by GitHub Actions before deploy.
 
 - data/repos.json: the user's public repos that have the GitHub topic "portfolio".
-- data/daily.json: index.json from the daily-builds repo.
+- data/daily.json: index.json from the daily-builds repo, limited to the builds
+  listed in data/approved.json. Nothing is published unless it is approved there.
 
 Standard library only, so it runs without installing anything. If something fails,
 the previous file is kept, so the site is never empty.
@@ -60,9 +61,17 @@ def repos() -> list[dict]:
     return out
 
 
+def approved_daily() -> set[str]:
+    try:
+        return set(json.loads((DATA / "approved.json").read_text(encoding="utf-8")).get("daily", []))
+    except (OSError, ValueError):
+        return set()  # no list means nothing is approved
+
+
 def daily() -> list[dict]:
     url = f"https://raw.githubusercontent.com/{USER}/{DAILY_REPO}/main/index.json"
-    data = fetch(url)
+    approved = approved_daily()
+    data = [d for d in fetch(url) if d.get("slug") in approved]
     for d in data:
         d["url"] = f"https://github.com/{USER}/{DAILY_REPO}/tree/main/{d['path']}"
     return data

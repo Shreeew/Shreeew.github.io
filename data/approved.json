@@ -1,0 +1,4 @@
+{
+  "_comment": "Daily builds that may be shown on the public site. Add a build's slug (from daily-builds/index.json) to publish it. Anything not listed stays private.",
+  "daily": []
+}
