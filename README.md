@@ -15,6 +15,9 @@ The site is plain HTML/CSS/JS with no build step, so it can be edited straight f
 
 GitHub Actions (`.github/workflows/deploy.yml`) fetches the data and publishes the site on every push, every 6 hours, and when you press "Run workflow".
 
+## Current state: placeholder
+Right now the public site only shows a "coming soon" page (`index.html`) with a log-in link. The full portfolio is kept in `portfolio.html`, `assets/` and `data/`, but is not published. To bring it back: rename `portfolio.html` to `index.html` and add `assets data` back to the copy step in `deploy.yml`.
+
 ## Public vs. private
 The site only shows what has been approved: repos with the `portfolio` topic, entries in `featured.json` and daily builds listed in `approved.json`. Work in progress and private apps live on **lab.sanderbraastad.no**, which sits behind Cloudflare Access (sign in with email and a one-time code). The "log in" link in the footer goes there.
 

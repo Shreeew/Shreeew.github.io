@@ -31,7 +31,10 @@ jobs:
       - name: Assemble the site
         run: |
           mkdir _site
-          cp -r index.html assets data CNAME _site/
+          # Only the placeholder is published for now. The full portfolio lives in
+          # portfolio.html, assets/ and data/; to bring it back, rename portfolio.html
+          # to index.html and copy assets and data again.
+          cp index.html CNAME _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
