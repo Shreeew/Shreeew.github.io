@@ -308,3 +308,31 @@ export function shareText(number, results, url) {
   const squares = results.map((ok) => (ok ? '🟩' : '🟥')).join('');
   return `Fargeblind #${number} ${score}/${results.length}\n${squares}${url ? `\n${url}` : ''}`;
 }
+
+// ---------- Endless mode ----------
+
+export const LIVES = 3;
+
+// Step along the confusion line for the n-th plate (0-based) in endless mode.
+// Starts as easy as plate 1 of the daily game, shrinks ~6 % per plate and
+// never goes below a floor where normal vision can still (just) see it.
+export function endlessStep(n) {
+  return Math.max(0.1, LEVELS[0] * 0.94 ** n);
+}
+
+// A fresh plate: random character (never the same twice in a row) and type.
+export function endlessPlate(rand, n, previous) {
+  let answer;
+  do answer = ALPHABET[Math.floor(rand() * ALPHABET.length)]; while (answer === previous);
+  return {
+    answer,
+    seed: Math.floor(rand() * 2 ** 32),
+    level: endlessStep(n),
+    type: TYPES[Math.floor(rand() * TYPES.length)],
+  };
+}
+
+// How wild the background is, from 0 (calm) to 1 (fully psychedelic).
+export function psychedelia(score) {
+  return Math.min(1, score / 25);
+}

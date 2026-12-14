@@ -13,6 +13,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -147,3 +148,85 @@ dialog {
   padding: 20px 22px;
 }
 dialog::backdrop { background: rgb(0 0 0 / 0.35); }
+
+/* ---------- Mode tabs and endless HUD ---------- */
+
+.mode-tabs {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  max-width: 480px;
+  margin-bottom: 4px;
+}
+.mode-tabs button { flex: 1; padding: 8px; font-weight: 600; }
+.mode-tabs button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 6px 0 12px;
+}
+.lives { color: var(--bad); font-size: 1.4rem; letter-spacing: 3px; }
+.big-score { font-size: 4rem; font-weight: 800; margin: 0; }
+
+/* ---------- The background that gets wilder ----------
+   --wild goes from 0 (calm) to 1 (psychedelic), set from JS. Two fixed layers
+   sit behind everything: a slowly hue-cycling colour field that fades in, and
+   from --wild 0.6 a rotating pattern on top. Changes are slow on purpose:
+   nothing flashes, which matters for people with photosensitivity. */
+
+body { --wild: 0; isolation: isolate; }
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+}
+
+body::before {
+  background:
+    radial-gradient(circle at 20% 30%, #ff3d8b 0, transparent 35%),
+    radial-gradient(circle at 80% 20%, #ffd23d 0, transparent 35%),
+    radial-gradient(circle at 70% 80%, #3dd6ff 0, transparent 40%),
+    radial-gradient(circle at 25% 75%, #7a3dff 0, transparent 40%),
+    conic-gradient(from 0deg, #ff5f5f, #ffcf5f, #8cff5f, #5fffe0, #5f8cff, #d65fff, #ff5f5f);
+  opacity: var(--wild);
+  animation: hue-cycle calc(60s - 50s * var(--wild)) linear infinite;
+}
+
+body::after {
+  background: repeating-conic-gradient(from 0deg, #ff00aa 0 10deg, #00e5ff 10deg 20deg, #ffee00 20deg 30deg);
+  mix-blend-mode: overlay;
+  opacity: 0;
+  animation: spin 24s linear infinite, hue-cycle 9s linear infinite;
+}
+body.trippy::after { opacity: calc((var(--wild) - 0.6) * 1.6); }
+
+@keyframes hue-cycle { to { filter: hue-rotate(360deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; }
+}
+
+/* Panels stay readable on top of the colour. In the daily mode they blend
+   into the plain background and are invisible. */
+.top, .mode-tabs, main, .disclaimer {
+  /* More see-through the wilder it gets, with a blur to keep text readable. */
+  background: color-mix(in srgb, var(--bg) calc(92% - 50% * var(--wild)), transparent);
+  backdrop-filter: blur(calc(var(--wild) * 8px));
+  -webkit-backdrop-filter: blur(calc(var(--wild) * 8px));
+  border-radius: 16px;
+}
+.top { padding: 10px 12px; margin-top: 8px; }
+.mode-tabs { padding: 6px; }
+main { padding: 4px 12px 12px; }
+.disclaimer { padding: 10px 12px; margin: 10px 0 16px; }
+
+/* A calm ring around the plate so the background doesn't leak between dots. */
+.plate-wrap { background: var(--bg); border-radius: 50%; padding: 6px; }

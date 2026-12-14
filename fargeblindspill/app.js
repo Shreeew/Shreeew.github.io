@@ -1,9 +1,11 @@
 import {
-  ALPHABET, PLATES_PER_DAY, buildPlate, dailyPuzzle, localDateString, shareText,
+  ALPHABET, LIVES, PLATES_PER_DAY, buildPlate, dailyPuzzle, endlessPlate, localDateString,
+  psychedelia, shareText,
 } from './plate.js';
 
 const NOTHING = '–'; // stored answer for "Ser ingenting"
 const STATS_KEY = 'fargeblind:stats';
+const BEST_KEY = 'fargeblind:endless-best';
 const $ = (id) => document.getElementById(id);
 
 const today = localDateString();
@@ -12,7 +14,11 @@ const stateKey = `fargeblind:${today}`;
 const state = load(stateKey, { answers: [] });
 const plates = puzzle.plates.map(buildPlate); // ~1 000 dots each, built once
 
+let mode = 'daily';
 let current = state.answers.length;
+
+// Endless run: not seeded by date, so every run is different.
+const endless = { score: 0, lives: LIVES, plate: null, dots: null, answered: false };
 
 function load(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
@@ -39,21 +45,9 @@ function drawPlate(canvas, dots) {
   }
 }
 
-// ---------- Game flow ----------
+const currentDots = () => (mode === 'daily' ? plates[current] : endless.dots);
 
-const results = () => state.answers.map((a, i) => a === puzzle.plates[i].answer);
-
-function renderProgress() {
-  const res = results();
-  $('progress').innerHTML = '';
-  for (let i = 0; i < PLATES_PER_DAY; i++) {
-    const li = document.createElement('li');
-    if (i < res.length) li.className = res[i] ? 'ok' : 'bad';
-    else if (i === current) li.className = 'current';
-    li.setAttribute('aria-label', `Plate ${i + 1}`);
-    $('progress').append(li);
-  }
-}
+// ---------- Shared plate UI ----------
 
 function buildKeyboard() {
   const kb = $('keyboard');
@@ -81,41 +75,70 @@ function setKeyboardEnabled(enabled, picked) {
   }
 }
 
-function showPlate() {
-  renderProgress();
-  drawPlate($('plate'), plates[current]);
-  $('plate').setAttribute('aria-label', `Fargeplate ${current + 1} av ${PLATES_PER_DAY}`);
+function showDots(dots, label) {
+  drawPlate($('plate'), dots);
+  $('plate').setAttribute('aria-label', label);
   $('status').textContent = 'Hvilket tegn ser du?';
   $('status').className = 'status';
   $('next').hidden = true;
   setKeyboardEnabled(true);
 }
 
-function answer(ch) {
-  if (current >= PLATES_PER_DAY || state.answers.length > current) return;
-  state.answers.push(ch);
-  save(stateKey, state);
-  const correct = puzzle.plates[current].answer;
+function showFeedback(ch, correct) {
   const ok = ch === correct;
   $('status').textContent = ok ? `Riktig, det var ${correct}!` : `Det var ${correct}.`;
   $('status').className = `status ${ok ? 'ok' : 'bad'}`;
   setKeyboardEnabled(false, ch);
+  $('next').hidden = false;
+  $('next').focus();
+  return ok;
+}
+
+function answer(ch) {
+  if (mode === 'daily') answerDaily(ch);
+  else answerEndless(ch);
+}
+
+$('next').addEventListener('click', () => (mode === 'daily' ? nextDaily() : nextEndless()));
+
+// ---------- Daily game ----------
+
+const results = () => state.answers.map((a, i) => a === puzzle.plates[i].answer);
+
+function renderProgress() {
+  const res = results();
+  $('progress').innerHTML = '';
+  for (let i = 0; i < PLATES_PER_DAY; i++) {
+    const li = document.createElement('li');
+    if (i < res.length) li.className = res[i] ? 'ok' : 'bad';
+    else if (i === current) li.className = 'current';
+    li.setAttribute('aria-label', `Plate ${i + 1}`);
+    $('progress').append(li);
+  }
+}
+
+function showDailyPlate() {
+  renderProgress();
+  showDots(plates[current], `Fargeplate ${current + 1} av ${PLATES_PER_DAY}`);
+}
+
+function answerDaily(ch) {
+  if (current >= PLATES_PER_DAY || state.answers.length > current) return;
+  state.answers.push(ch);
+  save(stateKey, state);
+  showFeedback(ch, puzzle.plates[current].answer);
   renderProgress();
   if (current === PLATES_PER_DAY - 1) {
     recordStats();
     $('next').textContent = 'Se resultatet';
   }
-  $('next').hidden = false;
-  $('next').focus();
 }
 
-$('next').addEventListener('click', () => {
+function nextDaily() {
   current += 1;
   if (current >= PLATES_PER_DAY) showResult();
-  else showPlate();
-});
-
-// ---------- Stats and result ----------
+  else showDailyPlate();
+}
 
 function recordStats() {
   const stats = load(STATS_KEY, { played: 0, streak: 0, totalScore: 0, lastDate: null });
@@ -156,7 +179,9 @@ function showResult() {
   tickCountdown();
 }
 
+let countdownTimer;
 function tickCountdown() {
+  clearTimeout(countdownTimer);
   const now = new Date();
   const midnight = new Date(now);
   midnight.setHours(24, 0, 0, 0);
@@ -164,7 +189,7 @@ function tickCountdown() {
   const pad = (n) => String(n).padStart(2, '0');
   $('countdown').textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
   if (s === 0) location.reload();
-  else setTimeout(tickCountdown, 1000);
+  else countdownTimer = setTimeout(tickCountdown, 1000);
 }
 
 $('share').addEventListener('click', async () => {
@@ -178,12 +203,133 @@ $('share').addEventListener('click', async () => {
   } catch { /* user cancelled */ }
 });
 
+function enterDaily() {
+  $('progress').hidden = false;
+  $('hud').hidden = true;
+  $('over').hidden = true;
+  $('next').textContent = current === PLATES_PER_DAY - 1 ? 'Se resultatet' : 'Neste plate';
+  if (current >= PLATES_PER_DAY) {
+    $('game').hidden = true;
+    showResult();
+  } else {
+    $('result').hidden = true;
+    $('game').hidden = false;
+    showDailyPlate();
+    // Restore feedback if the current plate was answered before switching mode.
+    if (state.answers.length > current) {
+      showFeedback(state.answers[current], puzzle.plates[current].answer);
+    }
+  }
+}
+
+// ---------- Endless mode ----------
+
+// The page background follows the score: --wild goes from 0 to 1.
+function setWildness(score) {
+  const t = mode === 'endless' ? psychedelia(score) : 0;
+  document.body.style.setProperty('--wild', t.toFixed(3));
+  document.body.classList.toggle('trippy', t >= 0.6);
+}
+
+function renderHud() {
+  $('lives').textContent = '♥'.repeat(endless.lives) + '♡'.repeat(LIVES - endless.lives);
+  $('lives').setAttribute('aria-label', `${endless.lives} liv igjen`);
+  $('score').textContent = endless.score;
+  $('best').textContent = load(BEST_KEY, 0);
+}
+
+function newEndlessPlate() {
+  endless.plate = endlessPlate(Math.random, endless.score, endless.plate?.answer);
+  endless.dots = buildPlate(endless.plate);
+  endless.answered = false;
+  $('next').textContent = 'Neste plate';
+  showDots(endless.dots, `Endless-plate ${endless.score + 1}`);
+}
+
+function startEndless() {
+  endless.score = 0;
+  endless.lives = LIVES;
+  endless.plate = null;
+  $('over').hidden = true;
+  $('game').hidden = false;
+  setWildness(0);
+  renderHud();
+  newEndlessPlate();
+}
+
+function answerEndless(ch) {
+  if (endless.answered) return;
+  endless.answered = true;
+  const ok = showFeedback(ch, endless.plate.answer);
+  if (ok) {
+    endless.score += 1;
+    setWildness(endless.score);
+  } else {
+    endless.lives -= 1;
+  }
+  if (endless.score > load(BEST_KEY, 0)) save(BEST_KEY, endless.score);
+  renderHud();
+  if (endless.lives === 0) $('next').textContent = 'Se resultatet';
+}
+
+function nextEndless() {
+  if (endless.lives > 0) return newEndlessPlate();
+  $('game').hidden = true;
+  $('over').hidden = false;
+  $('over-score').textContent = endless.score;
+  const best = load(BEST_KEY, 0);
+  $('over-best').textContent = endless.score >= best && endless.score > 0
+    ? 'Ny personlig rekord!' : `Rekorden din er ${best}.`;
+  $('again').focus();
+}
+
+$('again').addEventListener('click', startEndless);
+
+function enterEndless() {
+  $('progress').hidden = true;
+  $('result').hidden = true;
+  $('hud').hidden = false;
+  if (!endless.plate) startEndless();
+  else {
+    // Resume the run that was in progress.
+    const over = endless.lives === 0 && endless.answered;
+    $('game').hidden = over;
+    $('over').hidden = !over;
+    setWildness(endless.score);
+    renderHud();
+    if (!over) {
+      showDots(endless.dots, `Endless-plate ${endless.score + 1}`);
+      if (endless.answered) {
+        $('status').textContent = '';
+        setKeyboardEnabled(false);
+        $('next').hidden = false;
+      }
+    }
+  }
+}
+
+// ---------- Mode switch ----------
+
+function setMode(next) {
+  mode = next;
+  for (const b of document.querySelectorAll('.mode-tabs button')) {
+    b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+  }
+  setWildness(endless.score);
+  if (mode === 'daily') enterDaily();
+  else enterEndless();
+}
+
+for (const b of document.querySelectorAll('.mode-tabs button')) {
+  b.addEventListener('click', () => setMode(b.dataset.mode));
+}
+
 // ---------- Help and keyboard ----------
 
 $('help-open').addEventListener('click', () => $('help').showModal());
 
 document.addEventListener('keydown', (e) => {
-  if (e.metaKey || e.ctrlKey || e.altKey || $('help').open) return;
+  if (e.metaKey || e.ctrlKey || e.altKey || $('help').open || $('game').hidden) return;
   const key = e.key.toUpperCase();
   if (ALPHABET.includes(key)) answer(key);
 });
@@ -192,15 +338,17 @@ document.addEventListener('keydown', (e) => {
 let resizeTimer;
 window.addEventListener('resize', () => {
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => { if (current < PLATES_PER_DAY) drawPlate($('plate'), plates[current]); }, 150);
+  resizeTimer = setTimeout(() => {
+    const dots = currentDots();
+    if (!$('game').hidden && dots) drawPlate($('plate'), dots);
+  }, 150);
 });
 
 // ---------- Start ----------
 
 $('day-number').textContent = `#${puzzle.number}`;
 buildKeyboard();
-if (current >= PLATES_PER_DAY) showResult();
-else {
-  showPlate();
-  if (!localStorage.getItem(STATS_KEY) && state.answers.length === 0) $('help').showModal();
+setMode(location.hash === '#endless' ? 'endless' : 'daily');
+if (!localStorage.getItem(STATS_KEY) && state.answers.length === 0 && mode === 'daily') {
+  $('help').showModal();
 }
