@@ -9,11 +9,14 @@ The site is plain HTML/CSS/JS with no build step, so it can be edited straight f
 | Source | How | File |
 |---|---|---|
 | **Weekly projects / own repos** | Add the GitHub topic `portfolio` to the repo (the gear icon next to "About"). Other topics become tags and drive the filters (`ml`, `research`, `llm`, `app`, `web`, `mlops` ...). The repo description becomes the text, and the "Website" field becomes the demo button. | `data/repos.json` (auto) |
-| **Daily builds** | Fetched from `index.json` in [daily-builds](https://github.com/Shreeew/daily-builds). | `data/daily.json` (auto) |
+| **Daily builds** | Fetched from `index.json` in [daily-builds](https://github.com/Shreeew/daily-builds), but **only the builds whose slug is listed in `data/approved.json`** are published. Everything else stays private and lives on the logged-in test site (lab.sanderbraastad.no). | `data/approved.json` (by hand), `data/daily.json` (auto) |
 | **Featured** | Edited by hand, always shown first. Good for the master's thesis or projects that aren't their own repos. | `data/featured.json` |
 | **About me** | Name, intro and links. | `data/profile.json` |
 
 GitHub Actions (`.github/workflows/deploy.yml`) fetches the data and publishes the site on every push, every 6 hours, and when you press "Run workflow".
+
+## Public vs. private
+The site only shows what has been approved: repos with the `portfolio` topic, entries in `featured.json` and daily builds listed in `approved.json`. Work in progress and private apps live on **lab.sanderbraastad.no**, which sits behind Cloudflare Access (sign in with email and a one-time code). The "log in" link in the footer goes there.
 
 ## Setup (once)
 1. The repo must be **public** (GitHub Pages is free only for public repos).
