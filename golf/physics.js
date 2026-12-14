@@ -1,4 +1,4 @@
-// Ball physics for Dagens hull. A fixed-timestep simulation in metres and
+// Ball physics for Dagens runde. A fixed-timestep simulation in metres and
 // seconds. The ball has a height (z) so it can fly over water and trees;
 // the view is top-down, so height is only drawn as a shadow offset.
 // Pure: same input, same path, on every device.

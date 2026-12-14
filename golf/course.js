@@ -313,7 +313,7 @@ export function dayNumber(dateStr) {
 export function scoreName(strokes, par) {
   if (strokes === 1) return 'Hole in one';
   const diff = strokes - par;
-  const names = { '-3': 'Albatross', '-2': 'Eagle', '-1': 'Birdie', 0: 'Par', 1: 'Bogey', 2: 'Dobbel bogey', 3: 'Trippel bogey' };
+  const names = { '-3': 'Albatross', '-2': 'Eagle', '-1': 'Birdie', 0: 'Par', 1: 'Bogey', 2: 'Double bogey', 3: 'Triple bogey' };
   return names[diff] ?? `+${diff}`;
 }
 
@@ -333,5 +333,5 @@ export function shareText(number, holes, scores, url) {
   const total = scores.reduce((a, b) => a + b, 0);
   const par = holes.slice(0, scores.length).reduce((a, h) => a + h.par, 0);
   const row = scores.map((s, i) => scoreEmoji(s, holes[i].par)).join('');
-  return `Dagens runde #${number} · ${total} slag (${formatDiff(total - par)})\n${row}${url ? `\n${url}` : ''}`;
+  return `Dagens runde #${number} · ${total} strokes (${formatDiff(total - par)})\n${row}${url ? `\n${url}` : ''}`;
 }

@@ -1,45 +1,45 @@
 <!doctype html>
-<html lang="no">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#e8ede0" />
-  <title>Dagens runde – ni golfhull om dagen</title>
-  <meta name="description" content="Et daglig golfspill i nettleseren: ni hull hver dag, inspirert av kjente golfhull. Samme runde for alle." />
+  <title>Dagens runde – nine golf holes a day</title>
+  <meta name="description" content="A daily golf game in the browser: nine holes every day, inspired by famous golf holes. Same round for everyone." />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="top">
     <h1 id="round-title">Dagens runde</h1>
-    <button id="help-open" class="icon-btn" type="button" aria-label="Hvordan spiller man?">?</button>
+    <button id="help-open" class="icon-btn" type="button" aria-label="How to play">?</button>
   </header>
 
-  <nav class="mode-tabs" aria-label="Spillmodus">
-    <button type="button" data-mode="daily" aria-pressed="true">Dagens runde</button>
-    <button type="button" data-mode="practice" aria-pressed="false">Øvelse</button>
+  <nav class="mode-tabs" aria-label="Game mode">
+    <button type="button" data-mode="daily" aria-pressed="true">Daily round</button>
+    <button type="button" data-mode="practice" aria-pressed="false">Practice</button>
   </nav>
 
   <div class="card-row">
-    <ol id="scorecard" class="scorecard" aria-label="Scorekort"></ol>
-    <span id="round-score" class="round-score" aria-label="Score mot par"></span>
+    <ol id="scorecard" class="scorecard" aria-label="Scorecard"></ol>
+    <span id="round-score" class="round-score" aria-label="Score to par"></span>
   </div>
 
   <div class="hole-info">
     <p class="hole-line"><strong id="hole-name"></strong> · <span id="hole-meta"></span>
-      <button id="reroll" class="link-btn" type="button" hidden>Nytt hull ↻</button></p>
+      <button id="reroll" class="link-btn" type="button" hidden>New hole ↻</button></p>
     <p id="hole-about" class="hole-about"></p>
   </div>
 
   <main class="stage" id="stage">
-    <canvas id="course" tabindex="0" aria-label="Golfhullet sett ovenfra. Bruk piltastene for å sikte og mellomrom for å slå."></canvas>
+    <canvas id="course" tabindex="0" aria-label="The golf hole seen from above. Use the arrow keys to aim and space to hit."></canvas>
 
     <div class="hud hud-left">
-      <span>Slag <strong id="strokes">0</strong></span>
-      <span>Til flagget <strong id="to-pin">–</strong></span>
+      <span>Strokes <strong id="strokes">0</strong></span>
+      <span>To pin <strong id="to-pin">–</strong></span>
       <span id="lie"></span>
     </div>
-    <div class="hud hud-right" title="Vind">
+    <div class="hud hud-right" title="Wind">
       <span id="wind-arrow" class="wind-arrow" aria-hidden="true">➜</span>
       <span id="wind-speed"></span>
     </div>
@@ -48,32 +48,32 @@
       <h2 id="result-title"></h2>
       <p id="result-sub" class="hint"></p>
       <p id="result-squares" class="squares"></p>
-      <button id="next-hole" class="primary" type="button">Neste hull →</button>
+      <button id="next-hole" class="primary" type="button">Next hole →</button>
       <div id="round-extra">
-        <button id="share" class="primary" type="button">Del resultatet</button>
+        <button id="share" class="primary" type="button">Share result</button>
         <p id="share-status" class="hint" aria-live="polite"></p>
         <dl class="stats">
-          <div><dt>Runder</dt><dd id="stat-played">0</dd></div>
-          <div><dt>Dager på rad</dt><dd id="stat-streak">0</dd></div>
-          <div><dt>Beste</dt><dd id="stat-best">–</dd></div>
+          <div><dt>Rounds</dt><dd id="stat-played">0</dd></div>
+          <div><dt>Day streak</dt><dd id="stat-streak">0</dd></div>
+          <div><dt>Best</dt><dd id="stat-best">–</dd></div>
         </dl>
-        <p class="hint">Ny runde om <span id="countdown"></span></p>
+        <p class="hint">New round in <span id="countdown"></span></p>
       </div>
-      <button id="new-hole" class="secondary" type="button">Spill et øvelseshull</button>
+      <button id="new-hole" class="secondary" type="button">Play a practice hole</button>
     </section>
   </main>
 
   <p id="status" class="status" aria-live="polite"></p>
 
   <dialog id="help">
-    <h2>Slik spiller du</h2>
-    <p>Hver dag får alle den samme runden på ni hull (par 36). Hullene er inspirert av kjente golfhull rundt om i verden, som øygreenen på Sawgrass og Road-hullet på St Andrews. Kom rundt på færrest mulig slag.</p>
-    <p><strong>Slå:</strong> trykk hvor som helst på banen, dra bakover og slipp, som en sprettert. Jo lenger du drar, desto hardere slår du. Den stiplede linjen viser omtrent hvor ballen lander.</p>
-    <p><strong>Underlaget teller:</strong> fra rough slår du 80 % så langt, fra sand bare 55 %. Vann og utenfor banen gir ett strafferslag, og du slår på nytt fra samme sted.</p>
-    <p><strong>Vind</strong> (pilen oppe til høyre) dytter ballen mens den er i lufta. <strong>Trær</strong> stopper lave baller. <strong>Greenen</strong> heller litt; pilene viser hvilken vei ballen trekker. Mørke bånd er bratte kanter mellom to nivåer.</p>
-    <p><strong>Øvelse</strong> gir deg et tilfeldig hull fra samlingen på 81, så mange du vil.</p>
-    <p class="hint">Tastatur: piltastene sikter og justerer kraften, mellomrom slår.</p>
-    <form method="dialog"><button class="primary">Skjønner</button></form>
+    <h2>How to play</h2>
+    <p>Every day, everyone gets the same nine-hole round (par 36). The holes are inspired by famous golf holes around the world, like the island green at Sawgrass and the Road Hole at St Andrews. Get round in as few strokes as you can.</p>
+    <p><strong>Hit:</strong> press anywhere on the course, drag back and let go, like a slingshot. The further you drag, the harder you hit. The dotted line shows roughly where the ball will land.</p>
+    <p><strong>The lie matters:</strong> from the rough the ball goes 80 % as far, from sand only 55 %. Water and out of bounds cost one penalty stroke, and you hit again from the same spot.</p>
+    <p><strong>Wind</strong> (the arrow at the top right) pushes the ball while it is in the air. <strong>Trees</strong> stop low balls. <strong>The green</strong> slopes a little; the arrows show which way the ball breaks. Dark bands are steep edges between two tiers.</p>
+    <p><strong>Practice</strong> gives you a random hole from the collection of 81, as many as you like.</p>
+    <p class="hint">Keyboard: the arrow keys aim and set the power, space hits.</p>
+    <form method="dialog"><button class="primary">Got it</button></form>
   </dialog>
 
   <script type="module" src="app.js"></script>

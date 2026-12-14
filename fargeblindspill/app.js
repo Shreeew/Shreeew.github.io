@@ -3,7 +3,7 @@ import {
   psychedelia, shareText,
 } from './plate.js';
 
-const NOTHING = '–'; // stored answer for "Ser ingenting"
+const NOTHING = '–'; // stored answer for "I see nothing"
 const STATS_KEY = 'fargeblind:stats';
 const BEST_KEY = 'fargeblind:endless-best';
 const $ = (id) => document.getElementById(id);
@@ -62,7 +62,7 @@ function buildKeyboard() {
   const none = document.createElement('button');
   none.type = 'button';
   none.className = 'wide';
-  none.textContent = 'Ser ingenting';
+  none.textContent = 'I see nothing';
   none.dataset.char = NOTHING;
   none.addEventListener('click', () => answer(NOTHING));
   kb.append(none);
@@ -78,7 +78,7 @@ function setKeyboardEnabled(enabled, picked) {
 function showDots(dots, label) {
   drawPlate($('plate'), dots);
   $('plate').setAttribute('aria-label', label);
-  $('status').textContent = 'Hvilket tegn ser du?';
+  $('status').textContent = 'Which character do you see?';
   $('status').className = 'status';
   $('next').hidden = true;
   setKeyboardEnabled(true);
@@ -86,7 +86,7 @@ function showDots(dots, label) {
 
 function showFeedback(ch, correct) {
   const ok = ch === correct;
-  $('status').textContent = ok ? `Riktig, det var ${correct}!` : `Det var ${correct}.`;
+  $('status').textContent = ok ? `Correct, it was ${correct}!` : `It was ${correct}.`;
   $('status').className = `status ${ok ? 'ok' : 'bad'}`;
   setKeyboardEnabled(false, ch);
   $('next').hidden = false;
@@ -119,7 +119,7 @@ function renderProgress() {
 
 function showDailyPlate() {
   renderProgress();
-  showDots(plates[current], `Fargeplate ${current + 1} av ${PLATES_PER_DAY}`);
+  showDots(plates[current], `Colour plate ${current + 1} of ${PLATES_PER_DAY}`);
 }
 
 function answerDaily(ch) {
@@ -130,7 +130,7 @@ function answerDaily(ch) {
   renderProgress();
   if (current === PLATES_PER_DAY - 1) {
     recordStats();
-    $('next').textContent = 'Se resultatet';
+    $('next').textContent = 'See result';
   }
 }
 
@@ -158,7 +158,7 @@ function showResult() {
   $('game').hidden = true;
   $('result').hidden = false;
   renderProgress();
-  $('result-title').textContent = `${score} av ${PLATES_PER_DAY}`;
+  $('result-title').textContent = `${score} of ${PLATES_PER_DAY}`;
   $('result-squares').textContent = res.map((ok) => (ok ? '🟩' : '🟥')).join('');
 
   const list = $('result-list');
@@ -198,7 +198,7 @@ $('share').addEventListener('click', async () => {
     if (navigator.share) await navigator.share({ text });
     else {
       await navigator.clipboard.writeText(text);
-      $('share-status').textContent = 'Kopiert til utklippstavlen.';
+      $('share-status').textContent = 'Copied to clipboard.';
     }
   } catch { /* user cancelled */ }
 });
@@ -207,7 +207,7 @@ function enterDaily() {
   $('progress').hidden = false;
   $('hud').hidden = true;
   $('over').hidden = true;
-  $('next').textContent = current === PLATES_PER_DAY - 1 ? 'Se resultatet' : 'Neste plate';
+  $('next').textContent = current === PLATES_PER_DAY - 1 ? 'See result' : 'Next plate';
   if (current >= PLATES_PER_DAY) {
     $('game').hidden = true;
     showResult();
@@ -233,7 +233,7 @@ function setWildness(score) {
 
 function renderHud() {
   $('lives').textContent = '♥'.repeat(endless.lives) + '♡'.repeat(LIVES - endless.lives);
-  $('lives').setAttribute('aria-label', `${endless.lives} liv igjen`);
+  $('lives').setAttribute('aria-label', `${endless.lives} ${endless.lives === 1 ? 'life' : 'lives'} left`);
   $('score').textContent = endless.score;
   $('best').textContent = load(BEST_KEY, 0);
 }
@@ -242,8 +242,8 @@ function newEndlessPlate() {
   endless.plate = endlessPlate(Math.random, endless.score, endless.plate?.answer);
   endless.dots = buildPlate(endless.plate);
   endless.answered = false;
-  $('next').textContent = 'Neste plate';
-  showDots(endless.dots, `Endless-plate ${endless.score + 1}`);
+  $('next').textContent = 'Next plate';
+  showDots(endless.dots, `Endless plate ${endless.score + 1}`);
 }
 
 function startEndless() {
@@ -269,7 +269,7 @@ function answerEndless(ch) {
   }
   if (endless.score > load(BEST_KEY, 0)) save(BEST_KEY, endless.score);
   renderHud();
-  if (endless.lives === 0) $('next').textContent = 'Se resultatet';
+  if (endless.lives === 0) $('next').textContent = 'See result';
 }
 
 function nextEndless() {
@@ -279,7 +279,7 @@ function nextEndless() {
   $('over-score').textContent = endless.score;
   const best = load(BEST_KEY, 0);
   $('over-best').textContent = endless.score >= best && endless.score > 0
-    ? 'Ny personlig rekord!' : `Rekorden din er ${best}.`;
+    ? 'New personal best!' : `Your best is ${best}.`;
   $('again').focus();
 }
 
@@ -298,7 +298,7 @@ function enterEndless() {
     setWildness(endless.score);
     renderHud();
     if (!over) {
-      showDots(endless.dots, `Endless-plate ${endless.score + 1}`);
+      showDots(endless.dots, `Endless plate ${endless.score + 1}`);
       if (endless.answered) {
         $('status').textContent = '';
         setKeyboardEnabled(false);

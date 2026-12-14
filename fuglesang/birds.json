@@ -1,9 +1,9 @@
 {
- "kjottmeis": {
-  "name": "Kjøttmeis",
+ "great-tit": {
+  "name": "Great Tit",
   "sci": "Parus major",
-  "audio": "media/kjottmeis.mp3",
-  "photo": "media/kjottmeis.webp",
+  "audio": "media/great-tit.mp3",
+  "photo": "media/great-tit.webp",
   "credits": {
    "audio": {
     "title": "Parus major song.ogg",
@@ -22,11 +22,11 @@
    }
   }
  },
- "blameis": {
-  "name": "Blåmeis",
+ "blue-tit": {
+  "name": "Blue Tit",
   "sci": "Cyanistes caeruleus",
-  "audio": "media/blameis.mp3",
-  "photo": "media/blameis.webp",
+  "audio": "media/blue-tit.mp3",
+  "photo": "media/blue-tit.webp",
   "credits": {
    "audio": {
     "title": "Cyanistes caeruleus - Eurasian Blue Tit XC131316.ogg",
@@ -49,11 +49,11 @@
    }
   }
  },
- "svarttrost": {
-  "name": "Svarttrost",
+ "blackbird": {
+  "name": "Blackbird",
   "sci": "Turdus merula",
-  "audio": "media/svarttrost.mp3",
-  "photo": "media/svarttrost.webp",
+  "audio": "media/blackbird.mp3",
+  "photo": "media/blackbird.webp",
   "credits": {
    "audio": {
     "title": "Male Blackbird song 01.ogg",
@@ -72,11 +72,11 @@
    }
   }
  },
- "rodstrupe": {
-  "name": "Rødstrupe",
+ "robin": {
+  "name": "Robin",
   "sci": "Erithacus rubecula",
-  "audio": "media/rodstrupe.mp3",
-  "photo": "media/rodstrupe.webp",
+  "audio": "media/robin.mp3",
+  "photo": "media/robin.webp",
   "credits": {
    "audio": {
     "title": "Erithacus rubecula - European Robin - XC114615.ogg",
@@ -95,11 +95,11 @@
    }
   }
  },
- "bokfink": {
-  "name": "Bokfink",
+ "chaffinch": {
+  "name": "Chaffinch",
   "sci": "Fringilla coelebs",
-  "audio": "media/bokfink.mp3",
-  "photo": "media/bokfink.webp",
+  "audio": "media/chaffinch.mp3",
+  "photo": "media/chaffinch.webp",
   "credits": {
    "audio": {
     "title": "Fringilla coelebs song.ogg",
@@ -118,11 +118,11 @@
    }
   }
  },
- "gratrost": {
-  "name": "Gråtrost",
+ "fieldfare": {
+  "name": "Fieldfare",
   "sci": "Turdus pilaris",
-  "audio": "media/gratrost.mp3",
-  "photo": "media/gratrost.webp",
+  "audio": "media/fieldfare.mp3",
+  "photo": "media/fieldfare.webp",
   "credits": {
    "audio": {
     "title": "Turdus pilaris - Fieldfare XC403028.mp3",
@@ -141,11 +141,11 @@
    }
   }
  },
- "maltrost": {
-  "name": "Måltrost",
+ "song-thrush": {
+  "name": "Song Thrush",
   "sci": "Turdus philomelos",
-  "audio": "media/maltrost.mp3",
-  "photo": "media/maltrost.webp",
+  "audio": "media/song-thrush.mp3",
+  "photo": "media/song-thrush.webp",
   "credits": {
    "audio": {
     "title": "Turdus philomelos - Song Thrush XC107864.mp3",
@@ -164,11 +164,11 @@
    }
   }
  },
- "rodvingetrost": {
-  "name": "Rødvingetrost",
+ "redwing": {
+  "name": "Redwing",
   "sci": "Turdus iliacus",
-  "audio": "media/rodvingetrost.mp3",
-  "photo": "media/rodvingetrost.webp",
+  "audio": "media/redwing.mp3",
+  "photo": "media/redwing.webp",
   "credits": {
    "audio": {
     "title": "Turdus iliacus - Redwing XC432934.mp3",
@@ -191,11 +191,11 @@
    }
   }
  },
- "gjok": {
-  "name": "Gjøk",
+ "cuckoo": {
+  "name": "Cuckoo",
   "sci": "Cuculus canorus",
-  "audio": "media/gjok.mp3",
-  "photo": "media/gjok.webp",
+  "audio": "media/cuckoo.mp3",
+  "photo": "media/cuckoo.webp",
   "credits": {
    "audio": {
     "title": "Cuculus canorus song.ogg",
@@ -218,11 +218,11 @@
    }
   }
  },
- "ravn": {
-  "name": "Ravn",
+ "raven": {
+  "name": "Raven",
   "sci": "Corvus corax",
-  "audio": "media/ravn.mp3",
-  "photo": "media/ravn.webp",
+  "audio": "media/raven.mp3",
+  "photo": "media/raven.webp",
   "credits": {
    "audio": {
     "title": "Corvus corax - Northern Raven - XC110257.ogg",
@@ -245,11 +245,11 @@
    }
   }
  },
- "krake": {
-  "name": "Kråke",
+ "hooded-crow": {
+  "name": "Hooded Crow",
   "sci": "Corvus cornix",
-  "audio": "media/krake.mp3",
-  "photo": "media/krake.webp",
+  "audio": "media/hooded-crow.mp3",
+  "photo": "media/hooded-crow.webp",
   "credits": {
    "audio": {
     "title": "Corvus cornix - Hooded Crow XC347296.mp3",
@@ -272,11 +272,11 @@
    }
   }
  },
- "skjaere": {
-  "name": "Skjære",
+ "magpie": {
+  "name": "Magpie",
   "sci": "Pica pica",
-  "audio": "media/skjaere.mp3",
-  "photo": "media/skjaere.webp",
+  "audio": "media/magpie.mp3",
+  "photo": "media/magpie.webp",
   "credits": {
    "audio": {
     "title": "Pica pica - Eurasian Magpie XC432921.mp3",
@@ -295,11 +295,11 @@
    }
   }
  },
- "notteskrike": {
-  "name": "Nøtteskrike",
+ "jay": {
+  "name": "Jay",
   "sci": "Garrulus glandarius",
-  "audio": "media/notteskrike.mp3",
-  "photo": "media/notteskrike.webp",
+  "audio": "media/jay.mp3",
+  "photo": "media/jay.webp",
   "credits": {
    "audio": {
     "title": "Garrulus glandarius song.ogg",
@@ -318,11 +318,11 @@
    }
   }
  },
- "gramake": {
-  "name": "Gråmåke",
+ "herring-gull": {
+  "name": "Herring Gull",
   "sci": "Larus argentatus",
-  "audio": "media/gramake.mp3",
-  "photo": "media/gramake.webp",
+  "audio": "media/herring-gull.mp3",
+  "photo": "media/herring-gull.webp",
   "credits": {
    "audio": {
     "title": "Larus argentatus - European Herring Gull XC436943.mp3",
@@ -345,11 +345,11 @@
    }
   }
  },
- "fiskemake": {
-  "name": "Fiskemåke",
+ "common-gull": {
+  "name": "Common Gull",
   "sci": "Larus canus",
-  "audio": "media/fiskemake.mp3",
-  "photo": "media/fiskemake.webp",
+  "audio": "media/common-gull.mp3",
+  "photo": "media/common-gull.webp",
   "credits": {
    "audio": {
     "title": "Common Gull (Fiskemåke) (Larus canus) - Tromsø, Norway 2023-07-07 (08).mp3",
@@ -372,11 +372,11 @@
    }
   }
  },
- "stokkand": {
-  "name": "Stokkand",
+ "mallard": {
+  "name": "Mallard",
   "sci": "Anas platyrhynchos",
-  "audio": "media/stokkand.mp3",
-  "photo": "media/stokkand.webp",
+  "audio": "media/mallard.mp3",
+  "photo": "media/mallard.webp",
   "credits": {
    "audio": {
     "title": "Anas platyrhynchos - Mallard - XC112828.ogg",
@@ -399,11 +399,11 @@
    }
   }
  },
- "sangsvane": {
-  "name": "Sangsvane",
+ "whooper-swan": {
+  "name": "Whooper Swan",
   "sci": "Cygnus cygnus",
-  "audio": "media/sangsvane.mp3",
-  "photo": "media/sangsvane.webp",
+  "audio": "media/whooper-swan.mp3",
+  "photo": "media/whooper-swan.webp",
   "credits": {
    "audio": {
     "title": "Cygnus cygnus - Whooper Swan XC510800.mp3",
@@ -426,11 +426,11 @@
    }
   }
  },
- "tjeld": {
-  "name": "Tjeld",
+ "oystercatcher": {
+  "name": "Oystercatcher",
   "sci": "Haematopus ostralegus",
-  "audio": "media/tjeld.mp3",
-  "photo": "media/tjeld.webp",
+  "audio": "media/oystercatcher.mp3",
+  "photo": "media/oystercatcher.webp",
   "credits": {
    "audio": {
     "title": "Haematopus ostralegus - Eurasian Oystercatcher XC466474.mp3",
@@ -449,11 +449,11 @@
    }
   }
  },
- "vipe": {
-  "name": "Vipe",
+ "lapwing": {
+  "name": "Lapwing",
   "sci": "Vanellus vanellus",
-  "audio": "media/vipe.mp3",
-  "photo": "media/vipe.webp",
+  "audio": "media/lapwing.mp3",
+  "photo": "media/lapwing.webp",
   "credits": {
    "audio": {
     "title": "Vanellus vanellus - Northern Lapwing XC247886.mp3",
@@ -472,11 +472,11 @@
    }
   }
  },
- "storspove": {
-  "name": "Storspove",
+ "curlew": {
+  "name": "Curlew",
   "sci": "Numenius arquata",
-  "audio": "media/storspove.mp3",
-  "photo": "media/storspove.webp",
+  "audio": "media/curlew.mp3",
+  "photo": "media/curlew.webp",
   "credits": {
    "audio": {
     "title": "Numenius arquata - Eurasian Curlew XC432918.mp3",
@@ -495,11 +495,11 @@
    }
   }
  },
- "lavesvale": {
-  "name": "Låvesvale",
+ "barn-swallow": {
+  "name": "Barn Swallow",
   "sci": "Hirundo rustica",
-  "audio": "media/lavesvale.mp3",
-  "photo": "media/lavesvale.webp",
+  "audio": "media/barn-swallow.mp3",
+  "photo": "media/barn-swallow.webp",
   "credits": {
    "audio": {
     "title": "Hirundo rustica - Barn Swallow - XC83449.ogg",
@@ -518,11 +518,11 @@
    }
   }
  },
- "tarnseiler": {
-  "name": "Tårnseiler",
+ "swift": {
+  "name": "Swift",
   "sci": "Apus apus",
-  "audio": "media/tarnseiler.mp3",
-  "photo": "media/tarnseiler.webp",
+  "audio": "media/swift.mp3",
+  "photo": "media/swift.webp",
   "credits": {
    "audio": {
     "title": "Apus apus - Common Swift XC554033.mp3",
@@ -545,11 +545,11 @@
    }
   }
  },
- "gulspurv": {
-  "name": "Gulspurv",
+ "yellowhammer": {
+  "name": "Yellowhammer",
   "sci": "Emberiza citrinella",
-  "audio": "media/gulspurv.mp3",
-  "photo": "media/gulspurv.webp",
+  "audio": "media/yellowhammer.mp3",
+  "photo": "media/yellowhammer.webp",
   "credits": {
    "audio": {
     "title": "Emberiza citrinella - Yellowhammer XC457380.mp3",
@@ -568,11 +568,11 @@
    }
   }
  },
- "gronnfink": {
-  "name": "Grønnfink",
+ "greenfinch": {
+  "name": "Greenfinch",
   "sci": "Chloris chloris",
-  "audio": "media/gronnfink.mp3",
-  "photo": "media/gronnfink.webp",
+  "audio": "media/greenfinch.mp3",
+  "photo": "media/greenfinch.webp",
   "credits": {
    "audio": {
     "title": "XC181370 - Groenling - Chloris chloris chloris.ogg",
@@ -595,11 +595,11 @@
    }
   }
  },
- "dompap": {
-  "name": "Dompap",
+ "bullfinch": {
+  "name": "Bullfinch",
   "sci": "Pyrrhula pyrrhula",
-  "audio": "media/dompap.mp3",
-  "photo": "media/dompap.webp",
+  "audio": "media/bullfinch.mp3",
+  "photo": "media/bullfinch.webp",
   "credits": {
    "audio": {
     "title": "Pyrrhula pyrrhula - Eurasian Bullfinch XC543718.mp3",
@@ -622,11 +622,11 @@
    }
   }
  },
- "gjerdesmett": {
-  "name": "Gjerdesmett",
+ "wren": {
+  "name": "Wren",
   "sci": "Troglodytes troglodytes",
-  "audio": "media/gjerdesmett.mp3",
-  "photo": "media/gjerdesmett.webp",
+  "audio": "media/wren.mp3",
+  "photo": "media/wren.webp",
   "credits": {
    "audio": {
     "title": "Troglodytes troglodytes song.ogg",
@@ -649,11 +649,11 @@
    }
   }
  },
- "lovsanger": {
-  "name": "Løvsanger",
+ "willow-warbler": {
+  "name": "Willow Warbler",
   "sci": "Phylloscopus trochilus",
-  "audio": "media/lovsanger.mp3",
-  "photo": "media/lovsanger.webp",
+  "audio": "media/willow-warbler.mp3",
+  "photo": "media/willow-warbler.webp",
   "credits": {
    "audio": {
     "title": "Phylloscopus trochilus - Willow Warbler XC176339.mp3",
@@ -672,11 +672,11 @@
    }
   }
  },
- "gransanger": {
-  "name": "Gransanger",
+ "chiffchaff": {
+  "name": "Chiffchaff",
   "sci": "Phylloscopus collybita",
-  "audio": "media/gransanger.mp3",
-  "photo": "media/gransanger.webp",
+  "audio": "media/chiffchaff.mp3",
+  "photo": "media/chiffchaff.webp",
   "credits": {
    "audio": {
     "title": "Common Chiffchaff (Gransanger) (Phylloscopus collybita) - Bodø, Norway 2023-07-16.mp3",
@@ -699,11 +699,11 @@
    }
   }
  },
- "linerle": {
-  "name": "Linerle",
+ "white-wagtail": {
+  "name": "White Wagtail",
   "sci": "Motacilla alba",
-  "audio": "media/linerle.mp3",
-  "photo": "media/linerle.webp",
+  "audio": "media/white-wagtail.mp3",
+  "photo": "media/white-wagtail.webp",
   "credits": {
    "audio": {
     "title": "Motacilla alba - White Wagtail XC501786.mp3",
@@ -722,11 +722,11 @@
    }
   }
  },
- "staer": {
-  "name": "Stær",
+ "starling": {
+  "name": "Starling",
   "sci": "Sturnus vulgaris",
-  "audio": "media/staer.mp3",
-  "photo": "media/staer.webp",
+  "audio": "media/starling.mp3",
+  "photo": "media/starling.webp",
   "credits": {
    "audio": {
     "title": "Sturnus vulgaris - Common Starling XC401497.mp3",
@@ -749,11 +749,11 @@
    }
   }
  },
- "flaggspett": {
-  "name": "Flaggspett",
+ "great-spotted-woodpecker": {
+  "name": "Great Spotted Woodpecker",
   "sci": "Dendrocopos major",
-  "audio": "media/flaggspett.mp3",
-  "photo": "media/flaggspett.webp",
+  "audio": "media/great-spotted-woodpecker.mp3",
+  "photo": "media/great-spotted-woodpecker.webp",
   "credits": {
    "audio": {
     "title": "XC47350 - Grote Bonte Specht - Dendrocopos major.ogg",
@@ -776,11 +776,11 @@
    }
   }
  },
- "gronnspett": {
-  "name": "Grønnspett",
+ "green-woodpecker": {
+  "name": "Green Woodpecker",
   "sci": "Picus viridis",
-  "audio": "media/gronnspett.mp3",
-  "photo": "media/gronnspett.webp",
+  "audio": "media/green-woodpecker.mp3",
+  "photo": "media/green-woodpecker.webp",
   "credits": {
    "audio": {
     "title": "Picus viridis - European Green Woodpecker XC433289.mp3",
@@ -799,11 +799,11 @@
    }
   }
  },
- "graspurv": {
-  "name": "Gråspurv",
+ "house-sparrow": {
+  "name": "House Sparrow",
   "sci": "Passer domesticus",
-  "audio": "media/graspurv.mp3",
-  "photo": "media/graspurv.webp",
+  "audio": "media/house-sparrow.mp3",
+  "photo": "media/house-sparrow.webp",
   "credits": {
    "audio": {
     "title": "Passer domesticus - House Sparrow - XC86749.ogg",
@@ -826,11 +826,11 @@
    }
   }
  },
- "kattugle": {
-  "name": "Kattugle",
+ "tawny-owl": {
+  "name": "Tawny Owl",
   "sci": "Strix aluco",
-  "audio": "media/kattugle.mp3",
-  "photo": "media/kattugle.webp",
+  "audio": "media/tawny-owl.mp3",
+  "photo": "media/tawny-owl.webp",
   "credits": {
    "audio": {
     "title": "Strix aluco - Tawny Owl XC86915.mp3",
@@ -853,11 +853,11 @@
    }
   }
  },
- "hubro": {
-  "name": "Hubro",
+ "eagle-owl": {
+  "name": "Eagle-Owl",
   "sci": "Bubo bubo",
-  "audio": "media/hubro.mp3",
-  "photo": "media/hubro.webp",
+  "audio": "media/eagle-owl.mp3",
+  "photo": "media/eagle-owl.webp",
   "credits": {
    "audio": {
     "title": "Bubo bubo - Eurasian Eagle-Owl XC461330.mp3",
@@ -880,11 +880,11 @@
    }
   }
  },
- "trane": {
-  "name": "Trane",
+ "crane": {
+  "name": "Common Crane",
   "sci": "Grus grus",
-  "audio": "media/trane.mp3",
-  "photo": "media/trane.webp",
+  "audio": "media/crane.mp3",
+  "photo": "media/crane.webp",
   "credits": {
    "audio": {
     "title": "Grus grus - Common Crane XC594758.mp3",
@@ -907,11 +907,11 @@
    }
   }
  },
- "sanglerke": {
-  "name": "Sanglerke",
+ "skylark": {
+  "name": "Skylark",
   "sci": "Alauda arvensis",
-  "audio": "media/sanglerke.mp3",
-  "photo": "media/sanglerke.webp",
+  "audio": "media/skylark.mp3",
+  "photo": "media/skylark.webp",
   "credits": {
    "audio": {
     "title": "Alauda arvensis - Eurasian Skylark XC423566.mp3",
@@ -934,11 +934,11 @@
    }
   }
  },
- "sidensvans": {
-  "name": "Sidensvans",
+ "waxwing": {
+  "name": "Waxwing",
   "sci": "Bombycilla garrulus",
-  "audio": "media/sidensvans.mp3",
-  "photo": "media/sidensvans.webp",
+  "audio": "media/waxwing.mp3",
+  "photo": "media/waxwing.webp",
   "credits": {
    "audio": {
     "title": "Bombycilla garrulus - Bohemian Waxwing XC132884.ogg",

@@ -12,7 +12,7 @@ const canvas = $('course');
 const ctx = canvas.getContext('2d');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const SURFACE_NAME = { tee: 'Utslagsstedet', fairway: 'Fairway', green: 'Green', rough: 'Rough', sand: 'Bunker' };
+const SURFACE_NAME = { tee: 'Tee', fairway: 'Fairway', green: 'Green', rough: 'Rough', sand: 'Bunker' };
 
 function load(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
@@ -51,14 +51,14 @@ function startHole() {
   camera.snap = true;
 
   const daily = mode === 'daily';
-  $('round-title').textContent = daily ? `Dagens runde #${round.number}` : 'Øvelse';
+  $('round-title').textContent = daily ? `Dagens runde #${round.number}` : 'Practice';
   $('reroll').hidden = daily;
-  $('hole-name').textContent = daily ? `Hull ${round.index + 1} · ${course.name}` : course.name;
+  $('hole-name').textContent = daily ? `Hole ${round.index + 1} · ${course.name}` : course.name;
   $('hole-meta').innerHTML = `Par <strong>${course.par}</strong> · <strong>${course.length} m</strong>`;
-  $('hole-about').textContent = `Inspirert av ${course.inspiration}. ${course.about}`;
+  $('hole-about').textContent = `Inspired by ${course.inspiration}. ${course.about}`;
   $('wind-arrow').style.transform = `rotate(${course.wind.angle}rad)`;
   $('wind-arrow').style.visibility = course.wind.speed ? 'visible' : 'hidden';
-  $('wind-speed').textContent = course.wind.speed ? `${course.wind.speed} m/s` : 'Vindstille';
+  $('wind-speed').textContent = course.wind.speed ? `${course.wind.speed} m/s` : 'No wind';
   renderScorecard();
   updateHud();
 
@@ -76,9 +76,9 @@ const distToHole = () => Math.hypot(course.hole.x - play.ball.x, course.hole.y -
 function introText() {
   if (play.done) return '';
   const first = mode === 'daily' && round.index === 0 && play.strokes === 0;
-  if (first) return 'Dra bakover og slipp, som en sprettert. Lengre drag gir hardere slag.';
+  if (first) return 'Drag back and let go, like a slingshot. A longer drag hits harder.';
   if (play.strokes === 0) return '';
-  if (isPutt(ballSurface())) return 'På greenen! Pilene viser hvilken vei greenen heller.';
+  if (isPutt(ballSurface())) return 'On the green! The arrows show which way the green slopes.';
   return '';
 }
 
@@ -88,8 +88,8 @@ function updateHud() {
   $('strokes').textContent = play.strokes;
   $('to-pin').textContent = play.holed ? '–' : `${Math.round(distToHole())} m`;
   const s = ballSurface();
-  const lie = LIE[s] && LIE[s] < 1 ? ` (${Math.round(LIE[s] * 100)} % lengde)` : '';
-  $('lie').textContent = play.holed ? 'I hullet' : `${SURFACE_NAME[s] ?? ''}${lie}`;
+  const lie = LIE[s] && LIE[s] < 1 ? ` (${Math.round(LIE[s] * 100)} % distance)` : '';
+  $('lie').textContent = play.holed ? 'In the hole' : `${SURFACE_NAME[s] ?? ''}${lie}`;
 }
 
 // Scorecard: one cell per hole. Birdies get a circle and bogeys a square,
@@ -106,7 +106,7 @@ function renderScorecard() {
     if (s === undefined) li.classList.add('todo');
     else li.dataset.diff = String(Math.max(-2, Math.min(2, s - par)));
     if (i === round.index && s === undefined) li.classList.add('current');
-    li.title = `Hull ${i + 1}, par ${par}${s !== undefined ? `: ${s} slag` : ''}`;
+    li.title = `Hole ${i + 1}, par ${par}${s !== undefined ? `: ${s} ${s === 1 ? 'stroke' : 'strokes'}` : ''}`;
     return li;
   }));
   const done = round.scores.length;
@@ -145,8 +145,8 @@ function finishShot() {
     play.trail.push(result.outcome);
     play.ball = from;
     status(result.outcome === 'water'
-      ? 'Plask! Ett strafferslag. Du slår på nytt fra samme sted.'
-      : 'Utenfor banen. Ett strafferslag, og du slår på nytt.');
+      ? 'Splash! One penalty stroke. You hit again from the same spot.'
+      : 'Out of bounds. One penalty stroke, and you hit again.');
   } else {
     play.ball = result.end;
     play.trail.push(result.surface);
@@ -183,13 +183,13 @@ const round1 = (v) => Math.round(v * 10) / 10;
 function afterShotText(surface) {
   const left = Math.round(distToHole());
   if (surface === 'green') {
-    if (left <= 2) return 'Nesten! Den ligger rett ved hullet.';
-    const tier = tierAt(course, play.ball.x, play.ball.y) ? ' Den ligger i en skråning.' : '';
-    return `På greenen, ${left} m fra hullet.${tier}`;
+    if (left <= 2) return 'So close! It is right next to the hole.';
+    const tier = tierAt(course, play.ball.x, play.ball.y) ? ' It is on a slope.' : '';
+    return `On the green, ${left} m from the hole.${tier}`;
   }
-  if (surface === 'sand') return `I bunkeren. Herfra går ballen bare 55 % så langt. ${left} m igjen.`;
-  if (surface === 'rough') return `I roughen. ${left} m igjen.`;
-  return `${SURFACE_NAME[surface] ?? 'Fint'}! ${left} m igjen.`;
+  if (surface === 'sand') return `In the bunker. From here the ball only goes 55 % as far. ${left} m to go.`;
+  if (surface === 'rough') return `In the rough. ${left} m to go.`;
+  return `${SURFACE_NAME[surface] ?? 'Nice'}! ${left} m to go.`;
 }
 
 function nextHole() {
@@ -202,18 +202,18 @@ function nextHole() {
 // ---------- Results and stats ----------
 
 function holeTitle() {
-  return play.holed ? `${scoreName(play.strokes, course.par)}!` : 'Plukket opp';
+  return play.holed ? `${scoreName(play.strokes, course.par)}!` : 'Picked up';
 }
 
 function showHoleResult() {
   $('result').hidden = false;
   $('result-title').textContent = holeTitle();
   $('result-sub').textContent = play.holed
-    ? `${play.strokes} slag på par ${course.par}`
-    : `Ballen ble plukket opp etter ${MAX_STROKES} slag.`;
+    ? `${play.strokes} ${play.strokes === 1 ? 'stroke' : 'strokes'} on a par ${course.par}`
+    : `The ball was picked up after ${MAX_STROKES} strokes.`;
   $('result-squares').textContent = '';
   $('next-hole').hidden = false;
-  $('next-hole').textContent = mode === 'daily' ? `Neste hull (${round.index + 2} av ${round.ids.length}) →` : 'Nytt øvelseshull →';
+  $('next-hole').textContent = mode === 'daily' ? `Next hole (${round.index + 2} of ${round.ids.length}) →` : 'New practice hole →';
   $('round-extra').hidden = true;
   $('new-hole').hidden = true;
 }
@@ -228,8 +228,8 @@ function showRoundResult() {
     showHoleResult();
     return;
   }
-  $('result-title').textContent = `${total} slag (${formatDiff(total - par)})`;
-  $('result-sub').textContent = `Runden er ferdig. Siste hull: ${holeTitle().replace('!', '').toLowerCase()}.`;
+  $('result-title').textContent = `${total} strokes (${formatDiff(total - par)})`;
+  $('result-sub').textContent = `Round complete. Last hole: ${holeTitle().replace('!', '').toLowerCase()}.`;
   $('result-squares').textContent = round.scores.map((s, i) => scoreEmoji(s, round.pars[i])).join('');
   $('round-extra').hidden = false;
   const stats = load(STATS_KEY, { played: 0, streak: 0, totalDiff: 0, best: null });
@@ -272,7 +272,7 @@ $('share').addEventListener('click', async () => {
     if (navigator.share) await navigator.share({ text });
     else {
       await navigator.clipboard.writeText(text);
-      $('share-status').textContent = 'Kopiert til utklippstavlen.';
+      $('share-status').textContent = 'Copied to clipboard.';
     }
   } catch { /* user cancelled */ }
 });
@@ -725,8 +725,8 @@ function aimText() {
   const surface = ballSurface();
   const d = Math.round(expectedDistance(surface, aim.power));
   return isPutt(surface)
-    ? `Kraft ${Math.round(aim.power * 100)} % · ruller ca. ${d} m`
-    : `Kraft ${Math.round(aim.power * 100)} % · ca. ${d} m i lufta`;
+    ? `Power ${Math.round(aim.power * 100)} % · rolls about ${d} m`
+    : `Power ${Math.round(aim.power * 100)} % · about ${d} m in the air`;
 }
 
 canvas.addEventListener('pointerdown', (e) => {
@@ -786,8 +786,10 @@ canvas.addEventListener('keydown', (e) => {
 $('help-open').addEventListener('click', () => $('help').showModal());
 new ResizeObserver(resize).observe(canvas);
 
-// ?hull=cape-1 opens a specific hole in practice mode (handy for testing).
-const wanted = new URLSearchParams(location.search).get('hull');
+// ?hole=cape-1 opens a specific hole in practice mode (handy for testing).
+// ?hull= is the old Norwegian name and still works.
+const params = new URLSearchParams(location.search);
+const wanted = params.get('hole') ?? params.get('hull');
 if (wanted && HOLES.some((h) => h.id === wanted)) newPractice(wanted);
 else setMode('daily');
 if (!localStorage.getItem(STATS_KEY) && !load(roundKey, null) && !wanted) $('help').showModal();
