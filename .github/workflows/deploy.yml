@@ -31,10 +31,9 @@ jobs:
       - name: Assemble the site
         run: |
           mkdir _site
-          # Only the placeholder is published for now. The full portfolio lives in
-          # portfolio.html, assets/ and data/; to bring it back, rename portfolio.html
-          # to index.html and copy assets and data again.
-          cp index.html CNAME _site/
+          # The front page plus the published apps. The full portfolio lives in
+          # portfolio.html, assets/ and data/ and is not published for now.
+          cp -r index.html CNAME logos olkompass fargeblindspill _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

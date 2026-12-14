@@ -1,0 +1,327 @@
+{
+ "note": "Guinness prices for a pint from The Guinness Map (theguinnessmap.com), fetched 9 December 2026. The prices are reported by users and are not dated, so they may be out of date. The price can be corrected in the app.",
+ "source": "https://www.theguinnessmap.com/best-guinness-in/city/oslo",
+ "fetched": "2026-12-09",
+ "venues": [
+  {
+   "id": "g-crow-bar-brewery",
+   "name": "Crow Bar & Brewery",
+   "address": "Torggata 32, 0183 Oslo",
+   "price_half_litre": 149,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.91719,
+   "lng": 10.75341
+  },
+  {
+   "id": "g-queens-pub",
+   "name": "Queens Pub",
+   "address": "Brugata 14, 0186 Oslo",
+   "price_half_litre": 130,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.91388,
+   "lng": 10.7554
+  },
+  {
+   "id": "g-andy-s-pub",
+   "name": "Andy's Pub",
+   "address": "Stortingsgata 8, 0161 Oslo",
+   "price_half_litre": 146,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.91315,
+   "lng": 10.73755
+  },
+  {
+   "id": "g-the-wild-rover",
+   "name": "The Wild Rover",
+   "address": "Karl Johans gate 8, 0154 Oslo",
+   "price_half_litre": 148,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.91169,
+   "lng": 10.74693
+  },
+  {
+   "id": "g-fru-burums",
+   "name": "Fru Burums",
+   "address": "Skovveien 3, 0257 Oslo",
+   "price_half_litre": 142,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.91587,
+   "lng": 10.71603
+  },
+  {
+   "id": "g-the-shamrock-pub",
+   "name": "The Shamrock Pub",
+   "address": "Schleppegrells gate 32, 0556 Oslo",
+   "price_half_litre": 144,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.92744,
+   "lng": 10.76521
+  },
+  {
+   "id": "g-hasle-linie-gastropub",
+   "name": "Hasle Linie Gastropub",
+   "address": "Bøkkerveien 4, 0579 Oslo",
+   "price_half_litre": 168,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.92698,
+   "lng": 10.794
+  },
+  {
+   "id": "g-o-connor-s-irish-pub",
+   "name": "O'Connor's Irish Pub",
+   "address": "Korsgata 31A, 0551 Oslo",
+   "price_half_litre": 142,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.91995,
+   "lng": 10.75893
+  },
+  {
+   "id": "g-valerenga-vertshus",
+   "name": "Vålerenga Vertshus",
+   "address": "Hedmarksgata 1A, 0658 Oslo",
+   "price_half_litre": 148,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.90952,
+   "lng": 10.78942
+  },
+  {
+   "id": "g-the-dubliner-folk-pub",
+   "name": "The Dubliner Folk Pub",
+   "address": "Rådhusgata 28, 0151 Oslo",
+   "price_half_litre": 152,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.90983,
+   "lng": 10.74074
+  },
+  {
+   "id": "g-o-reillys-irish-pub",
+   "name": "O'Reillys Irish Pub",
+   "address": "Markveien 35B, 0554 Oslo",
+   "price_half_litre": 128,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.92174,
+   "lng": 10.75719
+  },
+  {
+   "id": "g-ost",
+   "name": "Øst",
+   "address": "Innspurten 16F, 0663 Oslo",
+   "price_half_litre": 145,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.91715,
+   "lng": 10.80626
+  },
+  {
+   "id": "g-lincoln-sports-bar",
+   "name": "Lincoln Sports Bar",
+   "address": "Vogts gate 43, 0474 Oslo",
+   "price_half_litre": 139,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.93348,
+   "lng": 10.76388
+  },
+  {
+   "id": "g-the-lannisters",
+   "name": "The Lannisters",
+   "address": "Olav Vs gate 1, 0161 Oslo",
+   "price_half_litre": 136,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.91393,
+   "lng": 10.73239
+  },
+  {
+   "id": "g-billy-bob-s",
+   "name": "Billy Bob's",
+   "address": "Torggata 26, 0183 Oslo",
+   "price_half_litre": 138,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.91667,
+   "lng": 10.75246
+  },
+  {
+   "id": "g-fryd-gastropub-loren",
+   "name": "Fryd Gastropub Løren",
+   "address": "Lørenveien 44A, 0585 Oslo",
+   "price_half_litre": 139,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.93074,
+   "lng": 10.79348
+  },
+  {
+   "id": "g-red-rabbit-pub",
+   "name": "Red Rabbit Pub",
+   "address": "Stortingsgata 12, 0161 Oslo",
+   "price_half_litre": 139,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.91331,
+   "lng": 10.73688
+  },
+  {
+   "id": "g-brodrene-bergh",
+   "name": "Brødrene Bergh",
+   "address": "Karl Johans gate 35, 0162 Oslo",
+   "price_half_litre": 146,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.91413,
+   "lng": 10.73821
+  },
+  {
+   "id": "g-grisen",
+   "name": "Grisen",
+   "address": "Torshovgata 2A, 0476 Oslo",
+   "price_half_litre": 154,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.93421,
+   "lng": 10.76294
+  },
+  {
+   "id": "g-fryd-manglerud",
+   "name": "Fryd Manglerud",
+   "address": "Plogveien 6, 0679 Oslo",
+   "price_half_litre": 139,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.89729,
+   "lng": 10.81286
+  },
+  {
+   "id": "g-scotsman",
+   "name": "Scotsman",
+   "address": "Karl Johans gate 35, 0162 Oslo",
+   "price_half_litre": 142,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.91413,
+   "lng": 10.73821
+  },
+  {
+   "id": "g-o-learys-oslo-vika",
+   "name": "O'Learys Oslo Vika",
+   "address": "Ruseløkkveien 26, 0251 Oslo",
+   "price_half_litre": 169,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.91256,
+   "lng": 10.72693
+  },
+  {
+   "id": "g-mulligan-s-irish-pub",
+   "name": "Mulligan's Irish Pub",
+   "address": "Kristian IVs gate 4, 0164 Oslo",
+   "price_half_litre": 139,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.9149,
+   "lng": 10.73975
+  },
+  {
+   "id": "g-magneten-pub",
+   "name": "Magneten Pub",
+   "address": "Vogts gate 64, 0477 Oslo",
+   "price_half_litre": 142,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.93615,
+   "lng": 10.76571
+  },
+  {
+   "id": "g-bob-s-pub",
+   "name": "Bob's Pub",
+   "address": "Grønland 3, 0188 Oslo",
+   "price_half_litre": 119,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.91312,
+   "lng": 10.75942
+  },
+  {
+   "id": "g-molto-trattoria",
+   "name": "MOLTO Trattoria",
+   "address": "Lørenfaret 1A, 0585 Oslo",
+   "price_half_litre": 99,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.93102,
+   "lng": 10.79968
+  },
+  {
+   "id": "g-cafe-sara",
+   "name": "Café Sara",
+   "address": "Hausmanns gate 29A, 0182 Oslo",
+   "price_half_litre": 119,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.91763,
+   "lng": 10.75392
+  },
+  {
+   "id": "g-eilefs-landhandleri",
+   "name": "Eilefs Landhandleri",
+   "address": "Kristian IVs gate 1, 0164 Oslo",
+   "price_half_litre": 163,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.91492,
+   "lng": 10.74041
+  },
+  {
+   "id": "g-torshaug-vertshus",
+   "name": "Torshaug Vertshus",
+   "address": "Vogts gate 58A, 0477 Oslo",
+   "price_half_litre": 134,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.93564,
+   "lng": 10.76527
+  },
+  {
+   "id": "g-bakgarden-pa-lokka",
+   "name": "Bakgården på Løkka",
+   "address": "Thorvald Meyers gate 63, 0552 Oslo",
+   "price_half_litre": 135,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.92188,
+   "lng": 10.75913
+  },
+  {
+   "id": "g-grefsenkollen-restaurant",
+   "name": "Grefsenkollen restaurant",
+   "address": "Grefsenkollveien 100, 0490 Oslo",
+   "price_half_litre": 188,
+   "source": "The Guinness Map",
+   "checked": "",
+   "lat": 59.95879,
+   "lng": 10.8039
+  },
+  {
+   "id": "g-anam-cara-bar",
+   "name": "Anam Cara Bar",
+   "address": "",
+   "price_half_litre": null,
+   "source": "",
+   "checked": "",
+   "lat": 59.90644,
+   "lng": 10.76008
+  }
+ ]
+}

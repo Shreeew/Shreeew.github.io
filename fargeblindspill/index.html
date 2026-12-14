@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4efe6" />
+  <title>Fargeblind – dagens fargeplater</title>
+  <meta name="description" content="Et daglig spill: finn tallet eller bokstaven skjult i fem fargeplater. Samme plater for alle, ny runde hver dag." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%238fa35a'/%3E%3Ccircle cx='38' cy='40' r='12' fill='%23d9733f'/%3E%3Ccircle cx='60' cy='58' r='14' fill='%23d9733f'/%3E%3Ccircle cx='64' cy='32' r='8' fill='%23a9b86a'/%3E%3Ccircle cx='32' cy='66' r='9' fill='%23a9b86a'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>Fargeblind <span id="day-number"></span></h1>
+    <button id="help-open" class="icon-btn" type="button" aria-label="Hvordan spiller man?">?</button>
+  </header>
+
+  <main>
+    <ol id="progress" class="progress" aria-label="Fremdrift"></ol>
+
+    <section id="game" class="game">
+      <div class="plate-wrap">
+        <canvas id="plate" role="img" aria-label="Fargeplate"></canvas>
+      </div>
+      <p id="status" class="status" aria-live="polite">Hvilket tegn ser du?</p>
+      <div id="keyboard" class="keyboard" role="group" aria-label="Velg tegn"></div>
+      <button id="next" class="primary" type="button" hidden>Neste plate</button>
+    </section>
+
+    <section id="result" class="result" hidden>
+      <h2 id="result-title"></h2>
+      <p id="result-squares" class="squares"></p>
+      <ol id="result-list" class="result-list"></ol>
+      <button id="share" class="primary" type="button">Del resultatet</button>
+      <p id="share-status" class="hint" aria-live="polite"></p>
+      <dl class="stats">
+        <div><dt>Spilt</dt><dd id="stat-played">0</dd></div>
+        <div><dt>Dager på rad</dt><dd id="stat-streak">0</dd></div>
+        <div><dt>Snitt</dt><dd id="stat-avg">–</dd></div>
+      </dl>
+      <p class="hint">Nye plater om <span id="countdown"></span></p>
+    </section>
+  </main>
+
+  <footer class="disclaimer">
+    Dette er et spill, ikke en medisinsk test. Skjermer viser farger ulikt,
+    så resultatet sier ingenting sikkert om fargesynet ditt.
+  </footer>
+
+  <dialog id="help">
+    <h2>Slik spiller du</h2>
+    <p>Hver dag får alle de samme fem fargeplatene. I hver plate skjuler det seg ett tall eller én bokstav.</p>
+    <p>Platene blir vanskeligere for hver runde: fargene på tegnet og bakgrunnen glir nærmere hverandre.</p>
+    <p>Du har ett forsøk per plate. Ser du ingenting, trykk <strong>Ser ingenting</strong>.</p>
+    <p class="hint">Bokstaver som ligner på tall (O, I, S, Z, B …) er tatt ut.</p>
+    <form method="dialog"><button class="primary">Skjønner</button></form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

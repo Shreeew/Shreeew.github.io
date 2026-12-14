@@ -1,30 +1,66 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="no">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sander Braastad</title>
-  <meta name="description" content="Coming soon.">
+  <meta name="description" content="Små apper og eksperimenter av Sander Braastad.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
   <style>
-    :root { color-scheme: light dark; }
+    :root { --bg: #121317; --text: #e8eaee; --muted: #8b909b; }
+    * { box-sizing: border-box; }
     body {
-      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      margin: 0; min-height: 100vh; display: flex; flex-direction: column;
       font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: #f6f7f9; color: #1a1d23;
+      background: var(--bg); color: var(--text);
     }
-    @media (prefers-color-scheme: dark) { body { background: #111317; color: #e8eaee; } }
-    main { text-align: center; padding: 24px; }
+    main { flex: 1; width: min(100%, 880px); margin: 0 auto; padding: 56px 24px 32px; }
+    .apps {
+      display: flex; flex-wrap: wrap; gap: 28px; justify-content: center;
+      margin: 0 0 64px; padding: 0; list-style: none;
+    }
+    .app a {
+      display: grid; justify-items: center; gap: 10px; width: 132px;
+      color: inherit; text-decoration: none;
+    }
+    .app img {
+      width: 112px; height: 112px; border-radius: 26px;
+      box-shadow: 0 10px 28px #0008; transition: transform .15s ease;
+    }
+    .app a:hover img, .app a:focus-visible img { transform: translateY(-4px) scale(1.03); }
+    .app a:focus-visible { outline: none; }
+    .app a:focus-visible span { text-decoration: underline; }
+    .app span { font-size: .95rem; }
+    header { text-align: center; }
     h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -0.02em; }
-    p { margin: 8px 0 0; opacity: 0.7; }
-    a { position: fixed; bottom: 20px; left: 0; right: 0; text-align: center; color: inherit; opacity: 0.5; font-size: 0.85rem; }
+    header p { margin: 6px 0 0; color: var(--muted); }
+    footer { text-align: center; padding: 20px; font-size: .85rem; }
+    footer a { color: var(--muted); }
   </style>
 </head>
 <body>
   <main>
-    <h1>Sander Braastad</h1>
-    <p>Coming soon.</p>
+    <ul class="apps">
+      <li class="app">
+        <a href="olkompass/">
+          <img src="logos/olkompass.svg" alt="" width="112" height="112">
+          <span>Ølkompass</span>
+        </a>
+      </li>
+      <li class="app">
+        <a href="fargeblindspill/">
+          <img src="logos/fargeblind.svg" alt="" width="112" height="112">
+          <span>Fargeblindspill</span>
+        </a>
+      </li>
+    </ul>
+
+    <header>
+      <h1>Sander Braastad</h1>
+      <p>Små apper og eksperimenter.</p>
+    </header>
   </main>
-  <a href="https://lab.sanderbraastad.no" rel="nofollow">log in</a>
+
+  <footer><a href="https://lab.sanderbraastad.no" rel="nofollow">log in</a></footer>
 </body>
 </html>
