@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f3f1e8" />
+  <title>Fuglesang – dagens fugler</title>
+  <meta name="description" content="Et daglig spill: hør fem fuglelyder og finn riktig fugl til hver. Samme fugler for alle, ny runde hver dag." />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>Fuglesang <span id="day-number"></span></h1>
+    <button id="help-open" class="icon-btn" type="button" aria-label="Hvordan spiller man?">?</button>
+  </header>
+
+  <main>
+    <section id="game">
+      <div class="hud">
+        <span id="lives" class="lives"></span>
+        <p id="status" class="status" aria-live="polite">Trykk på en lyd for å høre den.</p>
+      </div>
+
+      <h2 class="label">Lydene</h2>
+      <ol id="sounds" class="sounds"></ol>
+
+      <h2 class="label">Fuglene</h2>
+      <ul id="photos" class="photos"></ul>
+
+      <div id="out-of-lives" class="panel" hidden>
+        <p><strong>Tom for liv.</strong> Du kan spille videre for moro skyld, eller se fasiten.</p>
+        <div class="row">
+          <button id="continue" type="button">Fortsett likevel</button>
+          <button id="reveal" class="primary" type="button">Vis fasit</button>
+        </div>
+      </div>
+      <button id="reveal-late" class="link-btn" type="button" hidden>Vis fasit</button>
+      <p id="loading" class="hint">Laster lyder …</p>
+    </section>
+
+    <section id="result" class="result" hidden>
+      <h2 id="result-title"></h2>
+      <p id="result-squares" class="squares"></p>
+      <p id="result-lives" class="hint"></p>
+      <button id="share" class="primary" type="button">Del resultatet</button>
+      <p id="share-status" class="hint" aria-live="polite"></p>
+      <ol id="result-list" class="result-list"></ol>
+      <dl class="stats">
+        <div><dt>Spilt</dt><dd id="stat-played">0</dd></div>
+        <div><dt>Dager på rad</dt><dd id="stat-streak">0</dd></div>
+        <div><dt>Snitt</dt><dd id="stat-avg">–</dd></div>
+      </dl>
+      <p class="hint">Nye fugler om <span id="countdown"></span></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Lyder og bilder fra Wikimedia Commons, med frie lisenser.
+    <button id="credits-open" class="link-btn" type="button">Se kilder</button>
+  </footer>
+
+  <dialog id="help">
+    <h2>Slik spiller du</h2>
+    <p>Hver dag får alle de samme fem fuglene. Du hører fem lyder og ser fem bilder. Finn riktig fugl til hver lyd.</p>
+    <p>Trykk på en lyd for å høre den, og trykk så på fuglen du tror det er. Du kan også trykke 1–5 på tastaturet.</p>
+    <p>Du har tre liv. Feil gjetning koster ett. Når livene er brukt opp, kan du spille videre eller se fasiten.</p>
+    <p><strong>Bildet ved lyden</strong> er et spektrogram: tid bortover, tone oppover, lys farge betyr sterk lyd. En ugle gir lave, rolige striper. En meis gir korte, høye prikker.</p>
+    <form method="dialog"><button class="primary">Skjønner</button></form>
+  </dialog>
+
+  <dialog id="credits">
+    <h2>Kilder</h2>
+    <p class="hint">Alle lyder og bilder er fra Wikimedia Commons. Lydene er klippet ned og bildene er gjort mindre.</p>
+    <ul id="credits-list" class="credits-list"></ul>
+    <form method="dialog"><button class="primary">Lukk</button></form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

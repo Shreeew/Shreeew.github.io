@@ -1,0 +1,964 @@
+{
+ "kjottmeis": {
+  "name": "Kjøttmeis",
+  "sci": "Parus major",
+  "audio": "media/kjottmeis.mp3",
+  "photo": "media/kjottmeis.webp",
+  "credits": {
+   "audio": {
+    "title": "Parus major song.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Parus_major_song.ogg",
+    "artist": "Vladimir Yu. Arkhipov, Arkhivov",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "clipStart": 0.5
+   },
+   "photo": {
+    "title": "Great tit side-on.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Great_tit_side-on.jpg",
+    "artist": "Francis C. Franklin",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  }
+ },
+ "blameis": {
+  "name": "Blåmeis",
+  "sci": "Cyanistes caeruleus",
+  "audio": "media/blameis.mp3",
+  "photo": "media/blameis.webp",
+  "credits": {
+   "audio": {
+    "title": "Cyanistes caeruleus - Eurasian Blue Tit XC131316.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cyanistes_caeruleus_-_Eurasian_Blue_Tit_XC131316.ogg",
+    "artist": "Dan Stowell",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "clipStart": 36.8,
+    "band": [
+     1000,
+     9000
+    ]
+   },
+   "photo": {
+    "title": "ParusCaeruleusNaturalHabitat.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:ParusCaeruleusNaturalHabitat.jpg",
+    "artist": "No machine-readable author provided. Thermos assumed (based on copyright claims).",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+   }
+  }
+ },
+ "svarttrost": {
+  "name": "Svarttrost",
+  "sci": "Turdus merula",
+  "audio": "media/svarttrost.mp3",
+  "photo": "media/svarttrost.webp",
+  "credits": {
+   "audio": {
+    "title": "Male Blackbird song 01.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Male_Blackbird_song_01.ogg",
+    "artist": "Tony Wills",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "clipStart": 4.5
+   },
+   "photo": {
+    "title": "Male blackbird-b.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Male_blackbird-b.jpg",
+    "artist": "Tony Wills",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+   }
+  }
+ },
+ "rodstrupe": {
+  "name": "Rødstrupe",
+  "sci": "Erithacus rubecula",
+  "audio": "media/rodstrupe.mp3",
+  "photo": "media/rodstrupe.webp",
+  "credits": {
+   "audio": {
+    "title": "Erithacus rubecula - European Robin - XC114615.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Erithacus_rubecula_-_European_Robin_-_XC114615.ogg",
+    "artist": "Jonathon Jongsma",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "clipStart": 4.2
+   },
+   "photo": {
+    "title": "European Robin (Erithacus rubecula) 2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:European_Robin_(Erithacus_rubecula)_2.jpg",
+    "artist": "Trachemys",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  }
+ },
+ "bokfink": {
+  "name": "Bokfink",
+  "sci": "Fringilla coelebs",
+  "audio": "media/bokfink.mp3",
+  "photo": "media/bokfink.webp",
+  "credits": {
+   "audio": {
+    "title": "Fringilla coelebs song.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fringilla_coelebs_song.ogg",
+    "artist": "Amada44",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "clipStart": 3.0
+   },
+   "photo": {
+    "title": "Chaffinch (Fringilla coelebs) male.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chaffinch_(Fringilla_coelebs)_male.jpg",
+    "artist": "Charles J. Sharp",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  }
+ },
+ "gratrost": {
+  "name": "Gråtrost",
+  "sci": "Turdus pilaris",
+  "audio": "media/gratrost.mp3",
+  "photo": "media/gratrost.webp",
+  "credits": {
+   "audio": {
+    "title": "Turdus pilaris - Fieldfare XC403028.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Turdus_pilaris_-_Fieldfare_XC403028.mp3",
+    "artist": "Alexander Kürthy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 6.2
+   },
+   "photo": {
+    "title": "Turdus pilaris on Crataegus in winter.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Turdus_pilaris_on_Crataegus_in_winter.jpg",
+    "artist": "Anaxibia (Andrey Polstianoi)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  }
+ },
+ "maltrost": {
+  "name": "Måltrost",
+  "sci": "Turdus philomelos",
+  "audio": "media/maltrost.mp3",
+  "photo": "media/maltrost.webp",
+  "credits": {
+   "audio": {
+    "title": "Turdus philomelos - Song Thrush XC107864.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Turdus_philomelos_-_Song_Thrush_XC107864.mp3",
+    "artist": "Alexander Kurthy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 1.2
+   },
+   "photo": {
+    "title": "Song thrush.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Song_thrush.jpg",
+    "artist": "Tony Wills",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+   }
+  }
+ },
+ "rodvingetrost": {
+  "name": "Rødvingetrost",
+  "sci": "Turdus iliacus",
+  "audio": "media/rodvingetrost.mp3",
+  "photo": "media/rodvingetrost.webp",
+  "credits": {
+   "audio": {
+    "title": "Turdus iliacus - Redwing XC432934.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Turdus_iliacus_-_Redwing_XC432934.mp3",
+    "artist": "Joost van Bruggen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 3.8,
+    "band": [
+     1000,
+     9000
+    ]
+   },
+   "photo": {
+    "title": "Cotoneaster frigidus Turdus iliacus 1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cotoneaster_frigidus_Turdus_iliacus_1.jpg",
+    "artist": "MPF",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  }
+ },
+ "gjok": {
+  "name": "Gjøk",
+  "sci": "Cuculus canorus",
+  "audio": "media/gjok.mp3",
+  "photo": "media/gjok.webp",
+  "credits": {
+   "audio": {
+    "title": "Cuculus canorus song.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cuculus_canorus_song.ogg",
+    "artist": "Barracuda1983",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "clipStart": 26.2,
+    "band": [
+     250,
+     2500
+    ]
+   },
+   "photo": {
+    "title": "Common Cuckoo in Lepcha Jagat October 2025 by Tisha Mukherjee 02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Common_Cuckoo_in_Lepcha_Jagat_October_2025_by_Tisha_Mukherjee_02.jpg",
+    "artist": "Tisha Mukherjee",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  }
+ },
+ "ravn": {
+  "name": "Ravn",
+  "sci": "Corvus corax",
+  "audio": "media/ravn.mp3",
+  "photo": "media/ravn.webp",
+  "credits": {
+   "audio": {
+    "title": "Corvus corax - Northern Raven - XC110257.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Corvus_corax_-_Northern_Raven_-_XC110257.ogg",
+    "artist": "Jonathon Jongsma",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "clipStart": 1.8,
+    "band": [
+     400,
+     5000
+    ]
+   },
+   "photo": {
+    "title": "Cuervo grande (Corvus corax), Arcos de la Frontera, Cádiz, España, 2015-12-08, DD 07.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Cuervo_grande_(Corvus_corax),_Arcos_de_la_Frontera,_C%C3%A1diz,_Espa%C3%B1a,_2015-12-08,_DD_07.JPG",
+    "artist": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  }
+ },
+ "krake": {
+  "name": "Kråke",
+  "sci": "Corvus cornix",
+  "audio": "media/krake.mp3",
+  "photo": "media/krake.webp",
+  "credits": {
+   "audio": {
+    "title": "Corvus cornix - Hooded Crow XC347296.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Corvus_cornix_-_Hooded_Crow_XC347296.mp3",
+    "artist": "Kaveh Jamali",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 0.0,
+    "band": [
+     400,
+     5000
+    ]
+   },
+   "photo": {
+    "title": "Nebelkrähe Corvus cornix, Belvedere, Wien.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nebelkr%C3%A4he_Corvus_cornix,_Belvedere,_Wien.jpg",
+    "artist": "Isiwal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  }
+ },
+ "skjaere": {
+  "name": "Skjære",
+  "sci": "Pica pica",
+  "audio": "media/skjaere.mp3",
+  "photo": "media/skjaere.webp",
+  "credits": {
+   "audio": {
+    "title": "Pica pica - Eurasian Magpie XC432921.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Pica_pica_-_Eurasian_Magpie_XC432921.mp3",
+    "artist": "Joost van Bruggen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 6.8
+   },
+   "photo": {
+    "title": "Pica pica - 02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pica_pica_-_02.jpg",
+    "artist": "Carlos Delgado",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  }
+ },
+ "notteskrike": {
+  "name": "Nøtteskrike",
+  "sci": "Garrulus glandarius",
+  "audio": "media/notteskrike.mp3",
+  "photo": "media/notteskrike.webp",
+  "credits": {
+   "audio": {
+    "title": "Garrulus glandarius song.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Garrulus_glandarius_song.ogg",
+    "artist": "Sander Terlouw",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "clipStart": 0.0
+   },
+   "photo": {
+    "title": "Gargla modified.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gargla_modified.jpg",
+    "artist": "Pierre Dalous\n\nderivative work: Wilfredo Rodríguez (Wilfredor)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  }
+ },
+ "gramake": {
+  "name": "Gråmåke",
+  "sci": "Larus argentatus",
+  "audio": "media/gramake.mp3",
+  "photo": "media/gramake.webp",
+  "credits": {
+   "audio": {
+    "title": "Larus argentatus - European Herring Gull XC436943.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Larus_argentatus_-_European_Herring_Gull_XC436943.mp3",
+    "artist": "Joost van Bruggen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 13.5,
+    "band": [
+     1000,
+     9000
+    ]
+   },
+   "photo": {
+    "title": "European herring gull (Larus argentatus). Saint-Malo, France.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:European_herring_gull_(Larus_argentatus)._Saint-Malo,_France.jpg",
+    "artist": "Ввласенко",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  }
+ },
+ "fiskemake": {
+  "name": "Fiskemåke",
+  "sci": "Larus canus",
+  "audio": "media/fiskemake.mp3",
+  "photo": "media/fiskemake.webp",
+  "credits": {
+   "audio": {
+    "title": "Common Gull (Fiskemåke) (Larus canus) - Tromsø, Norway 2023-07-07 (08).mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Common_Gull_(Fiskem%C3%A5ke)_(Larus_canus)_-_Troms%C3%B8,_Norway_2023-07-07_(08).mp3",
+    "artist": "Ryan Hodnett",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 0.0,
+    "band": [
+     1000,
+     9000
+    ]
+   },
+   "photo": {
+    "title": "Common gull (Larus canus) adult breeding Oppdal.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Common_gull_(Larus_canus)_adult_breeding_Oppdal.jpg",
+    "artist": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  }
+ },
+ "stokkand": {
+  "name": "Stokkand",
+  "sci": "Anas platyrhynchos",
+  "audio": "media/stokkand.mp3",
+  "photo": "media/stokkand.webp",
+  "credits": {
+   "audio": {
+    "title": "Anas platyrhynchos - Mallard - XC112828.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_-_XC112828.ogg",
+    "artist": "Jonathon Jongsma",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "clipStart": 2.8,
+    "band": [
+     400,
+     5000
+    ]
+   },
+   "photo": {
+    "title": "025 Male mallard in the Camargue Photo by Giles Laurent.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:025_Male_mallard_in_the_Camargue_Photo_by_Giles_Laurent.jpg",
+    "artist": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  }
+ },
+ "sangsvane": {
+  "name": "Sangsvane",
+  "sci": "Cygnus cygnus",
+  "audio": "media/sangsvane.mp3",
+  "photo": "media/sangsvane.webp",
+  "credits": {
+   "audio": {
+    "title": "Cygnus cygnus - Whooper Swan XC510800.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Cygnus_cygnus_-_Whooper_Swan_XC510800.mp3",
+    "artist": "Pascal Christe",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 25.0,
+    "band": [
+     400,
+     5000
+    ]
+   },
+   "photo": {
+    "title": "Whooper swans (Cygnus cygnus) pair Oppdal.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Whooper_swans_(Cygnus_cygnus)_pair_Oppdal.jpg",
+    "artist": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  }
+ },
+ "tjeld": {
+  "name": "Tjeld",
+  "sci": "Haematopus ostralegus",
+  "audio": "media/tjeld.mp3",
+  "photo": "media/tjeld.webp",
+  "credits": {
+   "audio": {
+    "title": "Haematopus ostralegus - Eurasian Oystercatcher XC466474.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Haematopus_ostralegus_-_Eurasian_Oystercatcher_XC466474.mp3",
+    "artist": "Pascal Christe",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 6.8
+   },
+   "photo": {
+    "title": "Austernfischer Haematopus ostralegus Iceland RB.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Austernfischer_Haematopus_ostralegus_Iceland_RB.jpg",
+    "artist": "Richard Bartz",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  }
+ },
+ "vipe": {
+  "name": "Vipe",
+  "sci": "Vanellus vanellus",
+  "audio": "media/vipe.mp3",
+  "photo": "media/vipe.webp",
+  "credits": {
+   "audio": {
+    "title": "Vanellus vanellus - Northern Lapwing XC247886.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Vanellus_vanellus_-_Northern_Lapwing_XC247886.mp3",
+    "artist": "Horsto",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 12.8
+   },
+   "photo": {
+    "title": "Northern lapwing (Vanellus vanellus) Standlake.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Northern_lapwing_(Vanellus_vanellus)_Standlake.jpg",
+    "artist": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  }
+ },
+ "storspove": {
+  "name": "Storspove",
+  "sci": "Numenius arquata",
+  "audio": "media/storspove.mp3",
+  "photo": "media/storspove.webp",
+  "credits": {
+   "audio": {
+    "title": "Numenius arquata - Eurasian Curlew XC432918.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Numenius_arquata_-_Eurasian_Curlew_XC432918.mp3",
+    "artist": "Joost van Bruggen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 62.5
+   },
+   "photo": {
+    "title": "Numenius arquata amk.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Numenius_arquata_amk.jpg",
+    "artist": "AngMoKio",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  }
+ },
+ "lavesvale": {
+  "name": "Låvesvale",
+  "sci": "Hirundo rustica",
+  "audio": "media/lavesvale.mp3",
+  "photo": "media/lavesvale.webp",
+  "credits": {
+   "audio": {
+    "title": "Hirundo rustica - Barn Swallow - XC83449.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hirundo_rustica_-_Barn_Swallow_-_XC83449.ogg",
+    "artist": "Jonathon Jongsma",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "clipStart": 6.5
+   },
+   "photo": {
+    "title": "Hirundo rustica LC0073.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hirundo_rustica_LC0073.jpg",
+    "artist": "Jörg Hempel",
+    "license": "CC BY-SA 2.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en"
+   }
+  }
+ },
+ "tarnseiler": {
+  "name": "Tårnseiler",
+  "sci": "Apus apus",
+  "audio": "media/tarnseiler.mp3",
+  "photo": "media/tarnseiler.webp",
+  "credits": {
+   "audio": {
+    "title": "Apus apus - Common Swift XC554033.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Apus_apus_-_Common_Swift_XC554033.mp3",
+    "artist": "Luis Alvarez Menendez",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 0.0,
+    "band": [
+     1000,
+     9000
+    ]
+   },
+   "photo": {
+    "title": "Martinet noir.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Martinet_noir.jpg",
+    "artist": "Finch",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  }
+ },
+ "gulspurv": {
+  "name": "Gulspurv",
+  "sci": "Emberiza citrinella",
+  "audio": "media/gulspurv.mp3",
+  "photo": "media/gulspurv.webp",
+  "credits": {
+   "audio": {
+    "title": "Emberiza citrinella - Yellowhammer XC457380.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Emberiza_citrinella_-_Yellowhammer_XC457380.mp3",
+    "artist": "Hannu Varkki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 12.2
+   },
+   "photo": {
+    "title": "Emberiza citrinella (19678972820).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Emberiza_citrinella_(19678972820).jpg",
+    "artist": "Donald Hobern from Copenhagen, Denmark",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+   }
+  }
+ },
+ "gronnfink": {
+  "name": "Grønnfink",
+  "sci": "Chloris chloris",
+  "audio": "media/gronnfink.mp3",
+  "photo": "media/gronnfink.webp",
+  "credits": {
+   "audio": {
+    "title": "XC181370 - Groenling - Chloris chloris chloris.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:XC181370_-_Groenling_-_Chloris_chloris_chloris.ogg",
+    "artist": "Sander Pieterse",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 1.2,
+    "band": [
+     1000,
+     9000
+    ]
+   },
+   "photo": {
+    "title": "CarduelisChlorisBerry.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:CarduelisChlorisBerry.jpg",
+    "artist": "Thermos",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+   }
+  }
+ },
+ "dompap": {
+  "name": "Dompap",
+  "sci": "Pyrrhula pyrrhula",
+  "audio": "media/dompap.mp3",
+  "photo": "media/dompap.webp",
+  "credits": {
+   "audio": {
+    "title": "Pyrrhula pyrrhula - Eurasian Bullfinch XC543718.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Pyrrhula_pyrrhula_-_Eurasian_Bullfinch_XC543718.mp3",
+    "artist": "Benoît Van Hecke",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 26.2,
+    "band": [
+     1000,
+     9000
+    ]
+   },
+   "photo": {
+    "title": "Pyrrhula pyrrhula 2013-07-17.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pyrrhula_pyrrhula_2013-07-17.jpg",
+    "artist": "Tlusťa",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+   }
+  }
+ },
+ "gjerdesmett": {
+  "name": "Gjerdesmett",
+  "sci": "Troglodytes troglodytes",
+  "audio": "media/gjerdesmett.mp3",
+  "photo": "media/gjerdesmett.webp",
+  "credits": {
+   "audio": {
+    "title": "Troglodytes troglodytes song.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Troglodytes_troglodytes_song.ogg",
+    "artist": "Grantus4504",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "clipStart": 0.8,
+    "band": [
+     1000,
+     9000
+    ]
+   },
+   "photo": {
+    "title": "Eurasian wren (Troglodytes troglodytes).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Eurasian_wren_(Troglodytes_troglodytes).jpg",
+    "artist": "Alexis Lours",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+   }
+  }
+ },
+ "lovsanger": {
+  "name": "Løvsanger",
+  "sci": "Phylloscopus trochilus",
+  "audio": "media/lovsanger.mp3",
+  "photo": "media/lovsanger.webp",
+  "credits": {
+   "audio": {
+    "title": "Phylloscopus trochilus - Willow Warbler XC176339.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Phylloscopus_trochilus_-_Willow_Warbler_XC176339.mp3",
+    "artist": "Alejandro Erickson",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 33.2
+   },
+   "photo": {
+    "title": "Phylloscopus trochilus - Willow Warbler, Adana 2017-01-15 05-1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Phylloscopus_trochilus_-_Willow_Warbler,_Adana_2017-01-15_05-1.jpg",
+    "artist": "Zeynel Cebeci",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  }
+ },
+ "gransanger": {
+  "name": "Gransanger",
+  "sci": "Phylloscopus collybita",
+  "audio": "media/gransanger.mp3",
+  "photo": "media/gransanger.webp",
+  "credits": {
+   "audio": {
+    "title": "Common Chiffchaff (Gransanger) (Phylloscopus collybita) - Bodø, Norway 2023-07-16.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Common_Chiffchaff_(Gransanger)_(Phylloscopus_collybita)_-_Bod%C3%B8,_Norway_2023-07-16.mp3",
+    "artist": "Ryan Hodnett",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 0.0,
+    "band": [
+     1000,
+     9000
+    ]
+   },
+   "photo": {
+    "title": "Chiffchaff (Phylloscopus collybita).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chiffchaff_(Phylloscopus_collybita).jpg",
+    "artist": "א (Aleph)",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+   }
+  }
+ },
+ "linerle": {
+  "name": "Linerle",
+  "sci": "Motacilla alba",
+  "audio": "media/linerle.mp3",
+  "photo": "media/linerle.webp",
+  "credits": {
+   "audio": {
+    "title": "Motacilla alba - White Wagtail XC501786.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Motacilla_alba_-_White_Wagtail_XC501786.mp3",
+    "artist": "Hannu Varkki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 12.2
+   },
+   "photo": {
+    "title": "Toulouse - White Wagtail - 2012-02-23 - 01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Toulouse_-_White_Wagtail_-_2012-02-23_-_01.jpg",
+    "artist": "PierreSelim",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  }
+ },
+ "staer": {
+  "name": "Stær",
+  "sci": "Sturnus vulgaris",
+  "audio": "media/staer.mp3",
+  "photo": "media/staer.webp",
+  "credits": {
+   "audio": {
+    "title": "Sturnus vulgaris - Common Starling XC401497.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Sturnus_vulgaris_-_Common_Starling_XC401497.mp3",
+    "artist": "Alvaro Ortiz Troncoso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 5.5,
+    "band": [
+     1000,
+     9000
+    ]
+   },
+   "photo": {
+    "title": "Common Starling in Wormwood Scrubs Park in spring 2013.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Common_Starling_in_Wormwood_Scrubs_Park_in_spring_2013.JPG",
+    "artist": "Chmee2",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  }
+ },
+ "flaggspett": {
+  "name": "Flaggspett",
+  "sci": "Dendrocopos major",
+  "audio": "media/flaggspett.mp3",
+  "photo": "media/flaggspett.webp",
+  "credits": {
+   "audio": {
+    "title": "XC47350 - Grote Bonte Specht - Dendrocopos major.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:XC47350_-_Grote_Bonte_Specht_-_Dendrocopos_major.ogg",
+    "artist": "Sander Pieterse",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 5.5,
+    "band": [
+     1000,
+     9000
+    ]
+   },
+   "photo": {
+    "title": "Buntspecht (2024-02).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Buntspecht_(2024-02).jpg",
+    "artist": "Romzig",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   }
+  }
+ },
+ "gronnspett": {
+  "name": "Grønnspett",
+  "sci": "Picus viridis",
+  "audio": "media/gronnspett.mp3",
+  "photo": "media/gronnspett.webp",
+  "credits": {
+   "audio": {
+    "title": "Picus viridis - European Green Woodpecker XC433289.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Picus_viridis_-_European_Green_Woodpecker_XC433289.mp3",
+    "artist": "Joost van Bruggen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 105.8
+   },
+   "photo": {
+    "title": "European green woodpecker (Picus viridis) male.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:European_green_woodpecker_(Picus_viridis)_male.JPG",
+    "artist": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  }
+ },
+ "graspurv": {
+  "name": "Gråspurv",
+  "sci": "Passer domesticus",
+  "audio": "media/graspurv.mp3",
+  "photo": "media/graspurv.webp",
+  "credits": {
+   "audio": {
+    "title": "Passer domesticus - House Sparrow - XC86749.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Passer_domesticus_-_House_Sparrow_-_XC86749.ogg",
+    "artist": "Jonathon Jongsma",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "clipStart": 0.2,
+    "band": [
+     1000,
+     9000
+    ]
+   },
+   "photo": {
+    "title": "House sparrow (Passer domesticus) male 2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:House_sparrow_(Passer_domesticus)_male_2.jpg",
+    "artist": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  }
+ },
+ "kattugle": {
+  "name": "Kattugle",
+  "sci": "Strix aluco",
+  "audio": "media/kattugle.mp3",
+  "photo": "media/kattugle.webp",
+  "credits": {
+   "audio": {
+    "title": "Strix aluco - Tawny Owl XC86915.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Strix_aluco_-_Tawny_Owl_XC86915.mp3",
+    "artist": "Alexander Kurthy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 0.0,
+    "band": [
+     250,
+     2500
+    ]
+   },
+   "photo": {
+    "title": "Strix aluco, Neuss (DE) -- 2022 -- 0132.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Strix_aluco,_Neuss_(DE)_--_2022_--_0132.jpg",
+    "artist": "Anil Öztas",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  }
+ },
+ "hubro": {
+  "name": "Hubro",
+  "sci": "Bubo bubo",
+  "audio": "media/hubro.mp3",
+  "photo": "media/hubro.webp",
+  "credits": {
+   "audio": {
+    "title": "Bubo bubo - Eurasian Eagle-Owl XC461330.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Bubo_bubo_-_Eurasian_Eagle-Owl_XC461330.mp3",
+    "artist": "Mirko Tomasi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 2.8,
+    "band": [
+     250,
+     2500
+    ]
+   },
+   "photo": {
+    "title": "Bubo bubo sibiricus qtl1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bubo_bubo_sibiricus_qtl1.jpg",
+    "artist": "Quartl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  }
+ },
+ "trane": {
+  "name": "Trane",
+  "sci": "Grus grus",
+  "audio": "media/trane.mp3",
+  "photo": "media/trane.webp",
+  "credits": {
+   "audio": {
+    "title": "Grus grus - Common Crane XC594758.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Grus_grus_-_Common_Crane_XC594758.mp3",
+    "artist": "Pálos Lőrinc",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 4.0,
+    "band": [
+     400,
+     5000
+    ]
+   },
+   "photo": {
+    "title": "Crane (Grus grus) (3).JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Crane_(Grus_grus)_(3).JPG",
+    "artist": "Ken Billington",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  }
+ },
+ "sanglerke": {
+  "name": "Sanglerke",
+  "sci": "Alauda arvensis",
+  "audio": "media/sanglerke.mp3",
+  "photo": "media/sanglerke.webp",
+  "credits": {
+   "audio": {
+    "title": "Alauda arvensis - Eurasian Skylark XC423566.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Alauda_arvensis_-_Eurasian_Skylark_XC423566.mp3",
+    "artist": "Phoenicurus ochruros",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "clipStart": 4.8,
+    "band": [
+     1000,
+     9000
+    ]
+   },
+   "photo": {
+    "title": "2018-05-24 Skylark (Alauda arvensis), Beeston Regis.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2018-05-24_Skylark_(Alauda_arvensis),_Beeston_Regis.jpg",
+    "artist": "Kolforn (Kolforn)\nI'd appreciate if you could mail me (Kolforn@gmail.com) if you want to use this picture out of the Wik",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  }
+ },
+ "sidensvans": {
+  "name": "Sidensvans",
+  "sci": "Bombycilla garrulus",
+  "audio": "media/sidensvans.mp3",
+  "photo": "media/sidensvans.webp",
+  "credits": {
+   "audio": {
+    "title": "Bombycilla garrulus - Bohemian Waxwing XC132884.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bombycilla_garrulus_-_Bohemian_Waxwing_XC132884.ogg",
+    "artist": "Bushman",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "clipStart": 49.2,
+    "band": [
+     1000,
+     9000
+    ]
+   },
+   "photo": {
+    "title": "Bombycilla garrulus CT2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bombycilla_garrulus_CT2.jpg",
+    "artist": "Cephas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  }
+ }
+}
