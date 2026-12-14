@@ -24,12 +24,13 @@ The public site is a simple front page (`index.html`) with one tile per publishe
 | Fargeblindspill | `/fargeblindspill/` | `lab.sanderbraastad.no/fargeblind/` | `logos/fargeblind.svg` |
 | Runesegl | `/runesegl/` | `lab.sanderbraastad.no/runesegl/` | `logos/runesegl.svg` |
 | Fuglesang | `/fuglesang/` | `lab.sanderbraastad.no/fuglesang/` | `logos/fuglesang.svg` |
+| Dagens runde | `/golf/` | `lab.sanderbraastad.no/golf/` | `logos/golf.svg` |
 
 ### Publishing a new version of an app
 Apps are developed in the private lab repo (daily-builds-public). To publish the current lab version:
 
 ```bash
-python scripts/publish_app.py olkompass fargeblind:fargeblindspill runesegl fuglesang --source ../daily-builds-public
+python scripts/publish_app.py olkompass fargeblind:fargeblindspill runesegl fuglesang golf --source ../daily-builds-public
 ```
 
 This copies only the served files (no tests, scripts or READMEs). Commit and push, and the site is rebuilt.
