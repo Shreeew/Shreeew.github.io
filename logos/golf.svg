@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e6b3a"/>
+      <stop offset="1" stop-color="#1d4a27"/>
+    </linearGradient>
+    <radialGradient id="green" cx="256" cy="330" r="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a6d77a"/>
+      <stop offset="1" stop-color="#6fae4f"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#sky)"/>
+  <!-- the green -->
+  <ellipse cx="256" cy="340" rx="184" ry="112" fill="url(#green)"/>
+  <ellipse cx="256" cy="340" rx="150" ry="88" fill="none" stroke="#c4e6a3" stroke-opacity=".5" stroke-width="6" stroke-dasharray="2 18" stroke-linecap="round"/>
+  <!-- cup and flag -->
+  <ellipse cx="282" cy="352" rx="24" ry="10" fill="#1f2a1c"/>
+  <path d="M282 350 V112" stroke="#f6f3ea" stroke-width="10" stroke-linecap="round"/>
+  <path d="M287 112 L392 148 L287 184 Z" fill="#d9473b"/>
+  <!-- dotted ball path and ball -->
+  <path d="M120 300 Q170 230 236 300" fill="none" stroke="#f6f3ea" stroke-opacity=".75" stroke-width="7" stroke-dasharray="2 16" stroke-linecap="round"/>
+  <circle cx="246" cy="338" r="17" fill="#fbfcf7"/>
+  <circle cx="241" cy="333" r="2.5" fill="#cfd8c3"/><circle cx="250" cy="331" r="2.5" fill="#cfd8c3"/><circle cx="246" cy="341" r="2.5" fill="#cfd8c3"/>
+</svg>

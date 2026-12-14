@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#e8ede0" />
+  <title>Dagens runde – ni golfhull om dagen</title>
+  <meta name="description" content="Et daglig golfspill i nettleseren: ni hull hver dag, inspirert av kjente golfhull. Samme runde for alle." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%2390c766'/%3E%3Cellipse cx='44' cy='74' rx='12' ry='5' fill='%231d2a17'/%3E%3Cpath d='M44 74V18' stroke='%23f6f3ea' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M46 18l30 10-30 10z' fill='%23d9473b'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <h1 id="round-title">Dagens runde</h1>
+    <button id="help-open" class="icon-btn" type="button" aria-label="Hvordan spiller man?">?</button>
+  </header>
+
+  <nav class="mode-tabs" aria-label="Spillmodus">
+    <button type="button" data-mode="daily" aria-pressed="true">Dagens runde</button>
+    <button type="button" data-mode="practice" aria-pressed="false">Øvelse</button>
+  </nav>
+
+  <div class="card-row">
+    <ol id="scorecard" class="scorecard" aria-label="Scorekort"></ol>
+    <span id="round-score" class="round-score" aria-label="Score mot par"></span>
+  </div>
+
+  <div class="hole-info">
+    <p class="hole-line"><strong id="hole-name"></strong> · <span id="hole-meta"></span>
+      <button id="reroll" class="link-btn" type="button" hidden>Nytt hull ↻</button></p>
+    <p id="hole-about" class="hole-about"></p>
+  </div>
+
+  <main class="stage" id="stage">
+    <canvas id="course" tabindex="0" aria-label="Golfhullet sett ovenfra. Bruk piltastene for å sikte og mellomrom for å slå."></canvas>
+
+    <div class="hud hud-left">
+      <span>Slag <strong id="strokes">0</strong></span>
+      <span>Til flagget <strong id="to-pin">–</strong></span>
+      <span id="lie"></span>
+    </div>
+    <div class="hud hud-right" title="Vind">
+      <span id="wind-arrow" class="wind-arrow" aria-hidden="true">➜</span>
+      <span id="wind-speed"></span>
+    </div>
+
+    <section id="result" class="result" hidden>
+      <h2 id="result-title"></h2>
+      <p id="result-sub" class="hint"></p>
+      <p id="result-squares" class="squares"></p>
+      <button id="next-hole" class="primary" type="button">Neste hull →</button>
+      <div id="round-extra">
+        <button id="share" class="primary" type="button">Del resultatet</button>
+        <p id="share-status" class="hint" aria-live="polite"></p>
+        <dl class="stats">
+          <div><dt>Runder</dt><dd id="stat-played">0</dd></div>
+          <div><dt>Dager på rad</dt><dd id="stat-streak">0</dd></div>
+          <div><dt>Beste</dt><dd id="stat-best">–</dd></div>
+        </dl>
+        <p class="hint">Ny runde om <span id="countdown"></span></p>
+      </div>
+      <button id="new-hole" class="secondary" type="button">Spill et øvelseshull</button>
+    </section>
+  </main>
+
+  <p id="status" class="status" aria-live="polite"></p>
+
+  <dialog id="help">
+    <h2>Slik spiller du</h2>
+    <p>Hver dag får alle den samme runden på ni hull (par 36). Hullene er inspirert av kjente golfhull rundt om i verden, som øygreenen på Sawgrass og Road-hullet på St Andrews. Kom rundt på færrest mulig slag.</p>
+    <p><strong>Slå:</strong> trykk hvor som helst på banen, dra bakover og slipp, som en sprettert. Jo lenger du drar, desto hardere slår du. Den stiplede linjen viser omtrent hvor ballen lander.</p>
+    <p><strong>Underlaget teller:</strong> fra rough slår du 80 % så langt, fra sand bare 55 %. Vann og utenfor banen gir ett strafferslag, og du slår på nytt fra samme sted.</p>
+    <p><strong>Vind</strong> (pilen oppe til høyre) dytter ballen mens den er i lufta. <strong>Trær</strong> stopper lave baller. <strong>Greenen</strong> heller litt; pilene viser hvilken vei ballen trekker. Mørke bånd er bratte kanter mellom to nivåer.</p>
+    <p><strong>Øvelse</strong> gir deg et tilfeldig hull fra samlingen på 81, så mange du vil.</p>
+    <p class="hint">Tastatur: piltastene sikter og justerer kraften, mellomrom slår.</p>
+    <form method="dialog"><button class="primary">Skjønner</button></form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
