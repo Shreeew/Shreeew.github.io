@@ -99,9 +99,9 @@ const end = (path) => path[path.length - 1];
 export const TEMPLATES = [
   // ----- Par 3 -----
   {
-    id: 'island', name: 'Øygreen', par: 3, count: 3,
-    inspiration: '17. hull på TPC Sawgrass',
-    about: 'Greenen ligger i vann. Bommer du, er det rett i dammen.',
+    id: 'island', name: 'Island Green', par: 3, count: 3,
+    inspiration: 'the 17th at TPC Sawgrass',
+    about: 'The green sits in the water. Miss it, and you are in the pond.',
     build: ({ rand, between }) => {
       const L = between(115, 140);
       const path = [P(0, 0), P(between(-10, 10), L)];
@@ -115,8 +115,8 @@ export const TEMPLATES = [
   },
   {
     id: 'redan', name: 'Redan', par: 3, count: 3,
-    inspiration: '15. hull på North Berwick',
-    about: 'Lang, skrå green som heller bort fra deg, med en dyp bunker foran til venstre.',
+    inspiration: 'the 15th at North Berwick',
+    about: 'A long, angled green that slopes away from you, with a deep bunker short left.',
     build: ({ between }) => {
       const L = between(165, 195);
       const path = [P(0, 0), P(between(-5, 5), L)];
@@ -136,9 +136,9 @@ export const TEMPLATES = [
     },
   },
   {
-    id: 'postage', name: 'Frimerket', par: 3, count: 2,
-    inspiration: '8. hull på Royal Troon',
-    about: 'Kort hull med en bitteliten green og bunkere på alle kanter.',
+    id: 'postage', name: 'Postage Stamp', par: 3, count: 2,
+    inspiration: 'the 8th at Royal Troon',
+    about: 'A short hole with a tiny green and bunkers on every side.',
     build: ({ rand, between }) => {
       const L = between(105, 125);
       const path = [P(0, 0), P(between(-6, 6), L)];
@@ -147,9 +147,9 @@ export const TEMPLATES = [
     },
   },
   {
-    id: 'amen', name: 'Bekken foran', par: 3, count: 3,
-    inspiration: '12. hull på Augusta National',
-    about: 'Bred og grunn green med en bekk rett foran. Vinden er vanskelig å lese.',
+    id: 'amen', name: 'The Creek', par: 3, count: 3,
+    inspiration: 'the 12th at Augusta National',
+    about: 'A wide, shallow green with a creek right in front. The wind is hard to read.',
     build: ({ between }) => {
       const L = between(140, 160);
       const path = [P(0, 0), P(between(-8, 8), L)];
@@ -167,8 +167,8 @@ export const TEMPLATES = [
   },
   {
     id: 'biarritz', name: 'Biarritz', par: 3, count: 2,
-    inspiration: '9. hull på Yale Golf Course',
-    about: 'Lang green med en dyp dump på midten. Hullet står foran eller bak den.',
+    inspiration: 'the 9th at Yale Golf Course',
+    about: 'A long green with a deep swale in the middle. The hole is cut in front of it or behind it.',
     build: ({ between }) => {
       const L = between(185, 210);
       const path = [P(0, 0), P(between(-6, 6), L)];
@@ -190,8 +190,8 @@ export const TEMPLATES = [
   },
   {
     id: 'eden', name: 'Eden', par: 3, count: 3,
-    inspiration: '11. hull på Old Course, St Andrews',
-    about: 'Greenen heller kraftig mot deg, og det renner en elv rett bak.',
+    inspiration: 'the 11th on the Old Course, St Andrews',
+    about: 'The green slopes hard towards you, and a river runs right behind it.',
     build: ({ between }) => {
       const L = between(150, 175);
       const path = [P(0, 0), P(between(-6, 6), L)];
@@ -210,9 +210,9 @@ export const TEMPLATES = [
     },
   },
   {
-    id: 'cliff', name: 'Klippen', par: 3, count: 2,
-    inspiration: '7. hull på Pebble Beach',
-    about: 'Kort hull ut mot havet. Kort, men vinden bestemmer.',
+    id: 'cliff', name: 'The Cliff', par: 3, count: 2,
+    inspiration: 'the 7th at Pebble Beach',
+    about: 'A short hole out towards the sea. Short, but the wind decides.',
     build: ({ rand, between }) => {
       const L = between(95, 115);
       const path = [P(0, 0), P(between(-4, 4), L)];
@@ -236,8 +236,8 @@ export const TEMPLATES = [
   // ----- Par 4 -----
   {
     id: 'cape', name: 'Cape', par: 4, count: 6,
-    inspiration: '5. hull på Mid Ocean Club',
-    about: 'Doglegen går rundt en innsjø. Jo mer du kutter, desto kortere blir hullet.',
+    inspiration: 'the 5th at Mid Ocean Club',
+    about: 'The dogleg bends around a lake. The more you cut off, the shorter the hole.',
     build: ({ rand, between }) => {
       const path = dogleg({ bendX: between(0, 12), bendD: between(195, 215), turn: -between(0.5, 0.75), total: between(340, 390) });
       const L = polylineLength(path);
@@ -257,8 +257,8 @@ export const TEMPLATES = [
   },
   {
     id: 'road', name: 'Road', par: 4, count: 5,
-    inspiration: '17. hull på Old Course, St Andrews',
-    about: 'Dogleg rundt en «hotellvegg» av trær. Smal, skrå green med en pottebunker foran og out of bounds rett bak.',
+    inspiration: 'the 17th on the Old Course, St Andrews',
+    about: 'A dogleg around a "hotel wall" of trees. A narrow, angled green with a pot bunker in front and out of bounds right behind.',
     build: ({ between }) => {
       const path = dogleg({ bendX: between(-10, 0), bendD: between(215, 235), turn: between(0.45, 0.65), total: between(360, 410) });
       const L = polylineLength(path);
@@ -280,9 +280,9 @@ export const TEMPLATES = [
     },
   },
   {
-    id: 'burn', name: 'Bekkeløpet', par: 4, count: 6,
-    inspiration: 'Barry Burn på Carnoustie',
-    about: 'En bekk krysser fairwayen. Slå over den, eller legg deg foran.',
+    id: 'burn', name: 'The Burn', par: 4, count: 6,
+    inspiration: 'the Barry Burn at Carnoustie',
+    about: 'A burn crosses the fairway. Carry it, or lay up short.',
     build: ({ rand, between }) => {
       const path = [P(0, 0), P(between(-15, 15), between(150, 190)), P(between(-25, 25), between(340, 375))];
       const L = polylineLength(path);
@@ -299,9 +299,9 @@ export const TEMPLATES = [
     },
   },
   {
-    id: 'plateau', name: 'Dobbelplatå', par: 4, count: 6,
-    inspiration: 'Double Plateau-greenene til Seth Raynor',
-    about: 'Greenen har to nivåer med en bratt kant imellom. Havner du på feil nivå, blir putten lang.',
+    id: 'plateau', name: 'Double Plateau', par: 4, count: 6,
+    inspiration: "Seth Raynor's Double Plateau greens",
+    about: 'The green has two tiers with a steep edge between them. End up on the wrong tier, and the putt gets long.',
     build: ({ rand, between, sign }) => {
       const path = [P(0, 0), P(sign() * between(5, 25), between(200, 230)), P(sign() * between(0, 25), between(360, 405))];
       const L = polylineLength(path);
@@ -323,9 +323,9 @@ export const TEMPLATES = [
     },
   },
   {
-    id: 'coast', name: 'Kystlinjen', par: 4, count: 5,
-    inspiration: '8. hull på Pebble Beach',
-    about: 'Havet følger hele den ene siden av hullet, og innspillet går over en vik.',
+    id: 'coast', name: 'The Coastline', par: 4, count: 5,
+    inspiration: 'the 8th at Pebble Beach',
+    about: 'The sea runs along one whole side of the hole, and the approach crosses a cove.',
     build: ({ rand, between }) => {
       const bendD = between(240, 260);
       const path = dogleg({ bendX: between(0, 10), bendD, turn: -between(0.35, 0.55), total: between(350, 390) });
@@ -348,9 +348,9 @@ export const TEMPLATES = [
     },
   },
   {
-    id: 'drivable', name: 'Fristelsen', par: 4, count: 5,
-    inspiration: '10. hull på The Belfry',
-    about: 'Kort par 4. Du kan gå for greenen over dammen, eller spille trygt til høyre.',
+    id: 'drivable', name: 'The Temptation', par: 4, count: 5,
+    inspiration: 'the 10th at The Belfry',
+    about: 'A short par 4. Go for the green over the pond, or play it safe to the right.',
     build: ({ rand, between }) => {
       const path = [P(0, 0), P(between(20, 30), between(170, 190)), P(between(-15, 0), between(255, 280))];
       const L = polylineLength(path);
@@ -367,9 +367,9 @@ export const TEMPLATES = [
     },
   },
   {
-    id: 'pots', name: 'Pottebunkere', par: 4, count: 6,
-    inspiration: 'linksbanene i Skottland, som Carnoustie',
-    about: 'Linksbane uten trær, men med små, dype pottebunkere overalt, og mye vind.',
+    id: 'pots', name: 'Pot Bunkers', par: 4, count: 6,
+    inspiration: 'the links courses of Scotland, like Carnoustie',
+    about: 'A links hole with no trees, but small, deep pot bunkers everywhere, and plenty of wind.',
     build: ({ rand, between }) => {
       const path = [P(0, 0), P(between(-15, 15), between(180, 220)), P(between(-15, 15), between(370, 415))];
       const L = polylineLength(path);
@@ -391,8 +391,8 @@ export const TEMPLATES = [
   },
   {
     id: 'parkland', name: 'Parkland', par: 4, count: 6,
-    inspiration: 'klassiske parkbaner med trær langs fairwayen',
-    about: 'En dogleg mellom trærne, med bunkere der drivet ofte lander.',
+    inspiration: 'classic parkland courses with trees lining the fairway',
+    about: 'A dogleg between the trees, with bunkers where drives tend to land.',
     build: ({ rand, between, sign }) => {
       const path = dogleg({ bendX: sign() * between(5, 15), bendD: between(190, 220), turn: sign() * between(0.25, 0.5), total: between(300, 390) });
       const L = polylineLength(path);
@@ -418,9 +418,9 @@ export const TEMPLATES = [
 
   // ----- Par 5 -----
   {
-    id: 'waste', name: 'Ørkenbeltet', par: 5, count: 5,
-    inspiration: '7. hull på Pine Valley',
-    about: 'Et enormt sandbelte krysser hullet, og greenen er omringet av bunkere.',
+    id: 'waste', name: 'The Wasteland', par: 5, count: 5,
+    inspiration: 'the 7th at Pine Valley',
+    about: 'A huge belt of sand crosses the hole, and the green is ringed by bunkers.',
     build: ({ rand, between }) => {
       const path = [P(0, 0), P(between(-15, 15), between(250, 280)), P(between(-20, 20), between(500, 535))];
       const L = polylineLength(path);
@@ -438,9 +438,9 @@ export const TEMPLATES = [
     },
   },
   {
-    id: 'azalea', name: 'Azalea-svingen', par: 5, count: 4,
-    inspiration: '13. hull på Augusta National',
-    about: 'Dogleg langs en bekk som til slutt krysser foran greenen. Du kan nå greenen på to slag hvis du tør.',
+    id: 'azalea', name: 'Azalea Bend', par: 5, count: 4,
+    inspiration: 'the 13th at Augusta National',
+    about: 'A dogleg along a creek that finally crosses in front of the green. You can reach the green in two if you dare.',
     build: ({ rand, between }) => {
       const path = dogleg({ bendX: between(0, 10), bendD: between(240, 260), turn: -between(0.45, 0.65), total: between(460, 500) });
       const L = polylineLength(path);
@@ -460,9 +460,9 @@ export const TEMPLATES = [
     },
   },
   {
-    id: 'snake', name: 'Slangen', par: 5, count: 5,
-    inspiration: 'doble doglegs på klassiske parkbaner',
-    about: 'Hullet svinger to ganger. Plasser ballen riktig, så får du se greenen.',
+    id: 'snake', name: 'The Snake', par: 5, count: 5,
+    inspiration: 'double doglegs on classic parkland courses',
+    about: 'The hole bends twice. Put the ball in the right spot, and you get to see the green.',
     build: ({ rand, between, sign }) => {
       const s1 = sign();
       const path = [P(0, 0), P(s1 * between(25, 50), between(170, 200)), P(-s1 * between(20, 45), between(330, 370)), P(between(-15, 15), between(470, 510))];
@@ -484,9 +484,9 @@ export const TEMPLATES = [
     },
   },
   {
-    id: 'long', name: 'Det lange', par: 5, count: 4,
-    inspiration: '14. hull på Old Course, St Andrews',
-    about: 'Langt linkshull med out of bounds langs høyre side, en gruppe pottebunkere og en kjempebunker midt i fairwayen.',
+    id: 'long', name: 'The Long One', par: 5, count: 4,
+    inspiration: 'the 14th on the Old Course, St Andrews',
+    about: 'A long links hole with out of bounds down the right, a cluster of pot bunkers and a giant bunker in the middle of the fairway.',
     build: ({ rand, between }) => {
       const path = [P(0, 0), P(between(-12, -4), between(250, 270)), P(between(-10, 5), between(505, 540))];
       const L = polylineLength(path);

@@ -132,7 +132,7 @@ function renderBoard() {
   puzzle.sounds.forEach((id, i) => {
     const li = document.createElement('li');
     const card = soundCard(id, i);
-    card.setAttribute('aria-label', `Lyd ${i + 1}`);
+    card.setAttribute('aria-label', `Sound ${i + 1}`);
     card.addEventListener('click', () => pickSound(i));
     li.append(card);
     sounds.append(li);
@@ -166,7 +166,7 @@ function updateBoard() {
       tag.className = 'answer';
       tag.textContent = birds[puzzle.sounds[i]].name;
       card.append(tag);
-      card.setAttribute('aria-label', `Lyd ${i + 1}: ${birds[puzzle.sounds[i]].name}`);
+      card.setAttribute('aria-label', `Sound ${i + 1}: ${birds[puzzle.sounds[i]].name}`);
     }
   });
   $('photos').querySelectorAll('.photo').forEach((b, j) => {
@@ -186,7 +186,7 @@ function updateBoard() {
 
   const lives = livesLeft(game);
   $('lives').textContent = '♥'.repeat(lives) + '♡'.repeat(LIVES - lives);
-  $('lives').setAttribute('aria-label', `${lives} liv igjen`);
+  $('lives').setAttribute('aria-label', `${lives} ${lives === 1 ? 'life' : 'lives'} left`);
   $('out-of-lives').hidden = lives > 0 || dismissedOutOfLives || isDone(game);
   $('reveal-late').hidden = lives > 0 || !dismissedOutOfLives || isDone(game);
 }
@@ -201,7 +201,7 @@ function pickSound(i) {
   if (game.matched[i] || isDone(game)) return;
   selectedSound = selectedSound === i ? null : i;
   if (selectedSound !== null && selectedPhoto !== null) return attempt();
-  if (selectedSound !== null) setStatus(`Hvilken fugl er lyd ${i + 1}?`);
+  if (selectedSound !== null) setStatus(`Which bird is sound ${i + 1}?`);
   updateBoard();
 }
 
@@ -209,7 +209,7 @@ function pickPhoto(j) {
   if (photoMatched(game, puzzle, j) || isDone(game)) return;
   selectedPhoto = selectedPhoto === j ? null : j;
   if (selectedSound !== null && selectedPhoto !== null) return attempt();
-  if (selectedPhoto !== null) setStatus('Velg lyden som hører til.');
+  if (selectedPhoto !== null) setStatus('Pick the sound that goes with it.');
   updateBoard();
 }
 
@@ -222,9 +222,9 @@ function attempt() {
   const correct = tryMatch(game, puzzle, i, j);
   persist();
   if (correct) {
-    setStatus(`Riktig, lyd ${i + 1} er ${name.toLowerCase()}!`, 'ok');
+    setStatus(`Correct, sound ${i + 1} is the ${name.toLowerCase()}!`, 'ok');
   } else {
-    setStatus(`Nei, lyd ${i + 1} er ikke ${name.toLowerCase()}.`, 'bad');
+    setStatus(`No, sound ${i + 1} is not the ${name.toLowerCase()}.`, 'bad');
     const card = $('photos').children[j].firstChild;
     card.classList.remove('wrong');
     void card.offsetWidth; // restart the shake animation
@@ -266,7 +266,7 @@ function recordStats() {
   save(STATS_KEY, stats);
 }
 
-const VERDICT_TEXT = { first: 'Riktig på første forsøk', later: 'Riktig etter feil gjetning', revealed: 'Fra fasiten' };
+const VERDICT_TEXT = { first: 'Right on the first try', later: 'Right after a wrong guess', revealed: 'From the answers' };
 const SQUARE = { first: '🟩', later: '🟨', revealed: '🟥' };
 
 function showResult() {
@@ -274,11 +274,11 @@ function showResult() {
   $('result').hidden = false;
   const v = verdicts(game);
   const lives = livesLeft(game);
-  $('result-title').textContent = `${score(game)} av ${BIRDS_PER_DAY}`;
+  $('result-title').textContent = `${score(game)} of ${BIRDS_PER_DAY}`;
   $('result-squares').textContent = v.map((x) => SQUARE[x]).join('');
   $('result-lives').textContent = lives > 0
-    ? `${lives} av ${LIVES} liv igjen`
-    : 'Tom for liv';
+    ? `${lives} of ${LIVES} lives left`
+    : 'Out of lives';
 
   const list = $('result-list');
   list.innerHTML = '';
@@ -292,7 +292,7 @@ function showResult() {
     li.querySelector('.sci').textContent = bird.sci;
     li.querySelector('.hint').textContent = VERDICT_TEXT[v[i]];
     const card = soundCard(id, i);
-    card.setAttribute('aria-label', `Spill av ${bird.name}`);
+    card.setAttribute('aria-label', `Play ${bird.name}`);
     card.addEventListener('click', () => play(id));
     li.append(card);
     list.append(li);
@@ -325,7 +325,7 @@ $('share').addEventListener('click', async () => {
     if (navigator.share) await navigator.share({ text });
     else {
       await navigator.clipboard.writeText(text);
-      $('share-status').textContent = 'Kopiert til utklippstavlen.';
+      $('share-status').textContent = 'Copied to clipboard.';
     }
   } catch { /* user cancelled */ }
 });
@@ -337,10 +337,10 @@ function renderCredits() {
   for (const bird of Object.values(birds)) {
     const li = document.createElement('li');
     li.append(Object.assign(document.createElement('strong'), { textContent: bird.name }));
-    for (const [label, c] of [['Lyd', bird.credits.audio], ['Foto', bird.credits.photo]]) {
+    for (const [label, c] of [['Sound', bird.credits.audio], ['Photo', bird.credits.photo]]) {
       li.append(document.createElement('br'), `${label}: `);
       li.append(Object.assign(document.createElement('a'), {
-        href: c.page, textContent: c.artist || 'ukjent', target: '_blank', rel: 'noopener',
+        href: c.page, textContent: c.artist || 'unknown', target: '_blank', rel: 'noopener',
       }));
       li.append(', ');
       li.append(Object.assign(document.createElement('a'), {
