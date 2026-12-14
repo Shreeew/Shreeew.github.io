@@ -15,8 +15,18 @@
     <button id="help-open" class="icon-btn" type="button" aria-label="Hvordan spiller man?">?</button>
   </header>
 
+  <nav class="mode-tabs" aria-label="Spillmodus">
+    <button type="button" data-mode="daily" aria-pressed="true">Dagens</button>
+    <button type="button" data-mode="endless" aria-pressed="false">Endless</button>
+  </nav>
+
   <main>
     <ol id="progress" class="progress" aria-label="Fremdrift"></ol>
+    <div id="hud" class="hud" hidden>
+      <span id="lives" class="lives"></span>
+      <span>Poeng <strong id="score">0</strong></span>
+      <span class="hint">Rekord <strong id="best">0</strong></span>
+    </div>
 
     <section id="game" class="game">
       <div class="plate-wrap">
@@ -40,6 +50,12 @@
       </dl>
       <p class="hint">Nye plater om <span id="countdown"></span></p>
     </section>
+    <section id="over" class="result over" hidden>
+      <h2>Tom for liv</h2>
+      <p class="big-score" id="over-score">0</p>
+      <p id="over-best" class="hint"></p>
+      <button id="again" class="primary" type="button">Spill igjen</button>
+    </section>
   </main>
 
   <footer class="disclaimer">
@@ -50,8 +66,9 @@
   <dialog id="help">
     <h2>Slik spiller du</h2>
     <p>Hver dag får alle de samme fem fargeplatene. I hver plate skjuler det seg ett tall eller én bokstav.</p>
-    <p>Platene blir vanskeligere for hver runde: fargene på tegnet og bakgrunnen glir nærmere hverandre.</p>
+    <p>Hver plate er laget for å lure én type fargeblindhet: noen er rød-grønne, andre blå-gule. Hvilke du får, er tilfeldig. Platene blir også vanskeligere utover i runden.</p>
     <p>Du har ett forsøk per plate. Ser du ingenting, trykk <strong>Ser ingenting</strong>.</p>
+    <p><strong>Endless:</strong> uendelig mange plater som blir stadig vanskeligere. Du har tre liv. Jo flere du klarer, desto villere blir bakgrunnen.</p>
     <p class="hint">Bokstaver som ligner på tall (O, I, S, Z, B …) er tatt ut.</p>
     <form method="dialog"><button class="primary">Skjønner</button></form>
   </dialog>
