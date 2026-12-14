@@ -1,0 +1,162 @@
+:root {
+  --night: #0b0a0f;
+  --gold: #e2c27a;
+  --gold-light: #fff1c9;
+  --parchment: #b9a987;
+  --muted: #7d7462;
+  --font: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: radial-gradient(ellipse at 50% 45%, #1a1720 0%, var(--night) 70%);
+  color: var(--parchment);
+  font-family: var(--font);
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: max(0.6rem, env(safe-area-inset-top)) 1rem 0.4rem;
+}
+
+h1 {
+  margin: 0;
+  font-weight: 400;
+  font-size: 1.35rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.controls { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+button, select {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--parchment);
+  background: rgba(226, 194, 122, 0.06);
+  border: 1px solid rgba(226, 194, 122, 0.28);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  cursor: pointer;
+}
+select { padding-right: 0.6rem; }
+select option { background: #16141b; }
+button:hover, select:hover { border-color: var(--gold); color: var(--gold-light); }
+button[aria-pressed='true'] { background: rgba(226, 194, 122, 0.2); color: var(--gold-light); }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+main { flex: 1; min-height: 0; position: relative; }
+
+#board {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The trace: the outline of the finished seal */
+#trace path { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round; opacity: 0; transition: opacity 0.4s; }
+#trace path.fill { fill: var(--gold); stroke: none; }
+#board.hint #trace path { opacity: 0.14; }
+
+/* Pieces */
+.piece { cursor: grab; outline: none; }
+.piece .hit { fill: none; stroke: transparent; stroke-width: var(--hit, 44px); pointer-events: stroke; stroke-linecap: round; }
+.piece .stroke { fill: none; stroke: var(--parchment); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; transition: stroke 0.25s; }
+.piece .fill { fill: var(--parchment); pointer-events: fill; transition: fill 0.25s; }
+.piece:hover .stroke, .piece:focus-visible .stroke { stroke: #ddd0b0; }
+.piece.selected .stroke { stroke: var(--gold-light); }
+.piece.selected .fill { fill: var(--gold-light); }
+.piece.selected { filter: url(#glow); cursor: grabbing; }
+
+.piece.locked { cursor: default; pointer-events: none; }
+.piece.locked .stroke { stroke: var(--gold); }
+.piece.locked .fill { fill: var(--gold); }
+.piece.blink { animation: blink 0.7s ease-out; }
+@keyframes blink {
+  0% { filter: url(#glow) brightness(2.2); }
+  100% { filter: none; }
+}
+
+#board.complete #locked { filter: url(#glow); animation: pulse 2.4s ease-in-out infinite; }
+#board.complete .piece.locked .stroke { stroke: var(--gold-light); }
+#board.complete .piece.locked .fill { fill: var(--gold-light); }
+@keyframes pulse { 50% { opacity: 0.8; } }
+
+#background-aura { opacity: 0.5; transition: opacity 1.2s; pointer-events: none; }
+#board.complete #background-aura { opacity: 1; }
+
+#shockwave { fill: none; stroke: var(--gold-light); stroke-width: 4; opacity: 0; pointer-events: none; vector-effect: non-scaling-stroke; }
+#shockwave.go { animation: shockwave 1.6s ease-out forwards; }
+@keyframes shockwave {
+  0% { transform: scale(4); opacity: 0.9; stroke-width: 10; }
+  100% { transform: scale(90); opacity: 0; stroke-width: 1; }
+}
+
+/* Rotation handle */
+#handle-line { stroke: var(--gold); stroke-width: 2; stroke-dasharray: 6 8; opacity: 0.6; pointer-events: none; }
+#handle-knob { fill: #1d1a22; stroke: var(--gold); stroke-width: 3; cursor: alias; }
+#handle-arrow { fill: none; stroke: var(--gold-light); stroke-width: 2.5; stroke-linecap: round; pointer-events: none; }
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 1rem max(0.6rem, env(safe-area-inset-bottom));
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+#info { min-height: 1.2em; }
+#status { white-space: nowrap; color: var(--parchment); font-variant-numeric: tabular-nums; }
+
+dialog {
+  position: fixed;
+  inset: auto 0 max(3.5rem, calc(env(safe-area-inset-bottom) + 3rem));
+  margin: 0 auto;
+  background: #15131a;
+  color: var(--parchment);
+  border: 1px solid rgba(226, 194, 122, 0.4);
+  border-radius: 14px;
+  padding: 1.6rem 2rem;
+  text-align: center;
+  max-width: 22rem;
+  box-shadow: 0 0 80px rgba(226, 194, 122, 0.15);
+}
+dialog::backdrop { background: rgba(5, 4, 8, 0.35); }
+.done-title { margin: 0 0 0.4rem; font-size: 1.3rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+.done-buttons { display: flex; gap: 0.5rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }
+button.primary { background: var(--gold); color: var(--night); border-color: var(--gold); }
+button.primary:hover { color: var(--night); background: var(--gold-light); }
+
+@media (max-width: 560px) {
+  h1 { font-size: 1.05rem; letter-spacing: 0.25em; }
+  .top { padding-left: 0.6rem; padding-right: 0.6rem; }
+  .controls { gap: 0.3rem; }
+  #set { max-width: 9.5rem; }
+  button, select { font-size: 0.8rem; padding: 0.3rem 0.7rem; }
+  .bottom { font-size: 0.78rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

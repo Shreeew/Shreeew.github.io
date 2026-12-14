@@ -33,7 +33,7 @@ jobs:
           mkdir _site
           # The front page plus the published apps. The full portfolio lives in
           # portfolio.html, assets/ and data/ and is not published for now.
-          cp -r index.html CNAME logos olkompass fargeblindspill _site/
+          cp -r index.html CNAME logos olkompass fargeblindspill runesegl _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
