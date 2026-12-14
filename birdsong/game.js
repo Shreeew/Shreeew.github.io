@@ -1,11 +1,11 @@
-// Pure game logic for Fuglesang: the daily puzzle, matching and scoring.
+// Pure game logic for Birdsong: the daily puzzle, matching and scoring.
 // No DOM here, so everything can be tested in Node.
 
 export const BIRDS_PER_DAY = 5;
 export const LIVES = 3;
 export const LAUNCH_DATE = '2026-12-14';
 
-// ---------- Seeded randomness (same as Fargeblind) ----------
+// ---------- Seeded randomness (same as Colorblind) ----------
 
 // FNV-1a: turns a string (e.g. a date) into a 32-bit seed.
 export function hashString(str) {
@@ -59,6 +59,7 @@ export function dayNumber(dateStr) {
 // `photos` the order of the pictures. Both hold bird ids, and the photo order
 // is never the same as the sound order (that would make it trivial).
 export function dailyPuzzle(dateStr, birdIds) {
+  // The seed keeps the original name ("fuglesang"), so the daily birds did not change with the rename.
   const rand = mulberry32(hashString(`fuglesang:${dateStr}`));
   const sounds = shuffle(birdIds, rand).slice(0, BIRDS_PER_DAY);
   let photos = shuffle(sounds, rand);
@@ -125,5 +126,5 @@ export function shareText(number, game, url) {
   const lives = livesLeft(game);
   const hearts = lives > 0 ? '♥'.repeat(lives) + '♡'.repeat(LIVES - lives) : '💔';
   const squares = verdicts(game).map((v) => SQUARE[v]).join('');
-  return `Fuglesang #${number} 🐦 ${score(game)}/${BIRDS_PER_DAY} ${hearts}\n${squares}${url ? `\n${url}` : ''}`;
+  return `Birdsong #${number} 🐦 ${score(game)}/${BIRDS_PER_DAY} ${hearts}\n${squares}${url ? `\n${url}` : ''}`;
 }

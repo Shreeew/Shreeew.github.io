@@ -1,78 +1,14 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#f4efe6" />
-  <title>Fargeblind – today's colour plates</title>
-  <meta name="description" content="A daily game: find the digit or letter hidden in five colour plates. Same plates for everyone, a new round every day." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%238fa35a'/%3E%3Ccircle cx='38' cy='40' r='12' fill='%23d9733f'/%3E%3Ccircle cx='60' cy='58' r='14' fill='%23d9733f'/%3E%3Ccircle cx='64' cy='32' r='8' fill='%23a9b86a'/%3E%3Ccircle cx='32' cy='66' r='9' fill='%23a9b86a'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <title>Moved to /colorblind/</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="/colorblind/">
+  <meta http-equiv="refresh" content="0; url=/colorblind/">
+  <script>location.replace('/colorblind/' + location.search + location.hash);</script>
 </head>
 <body>
-  <header class="top">
-    <h1>Fargeblind <span id="day-number"></span></h1>
-    <button id="help-open" class="icon-btn" type="button" aria-label="How to play">?</button>
-  </header>
-
-  <nav class="mode-tabs" aria-label="Game mode">
-    <button type="button" data-mode="daily" aria-pressed="true">Daily</button>
-    <button type="button" data-mode="endless" aria-pressed="false">Endless</button>
-  </nav>
-
-  <main>
-    <ol id="progress" class="progress" aria-label="Progress"></ol>
-    <div id="hud" class="hud" hidden>
-      <span id="lives" class="lives"></span>
-      <span>Score <strong id="score">0</strong></span>
-      <span class="hint">Best <strong id="best">0</strong></span>
-    </div>
-
-    <section id="game" class="game">
-      <div class="plate-wrap">
-        <canvas id="plate" role="img" aria-label="Colour plate"></canvas>
-      </div>
-      <p id="status" class="status" aria-live="polite">Which character do you see?</p>
-      <div id="keyboard" class="keyboard" role="group" aria-label="Pick a character"></div>
-      <button id="next" class="primary" type="button" hidden>Next plate</button>
-    </section>
-
-    <section id="result" class="result" hidden>
-      <h2 id="result-title"></h2>
-      <p id="result-squares" class="squares"></p>
-      <ol id="result-list" class="result-list"></ol>
-      <button id="share" class="primary" type="button">Share result</button>
-      <p id="share-status" class="hint" aria-live="polite"></p>
-      <dl class="stats">
-        <div><dt>Played</dt><dd id="stat-played">0</dd></div>
-        <div><dt>Day streak</dt><dd id="stat-streak">0</dd></div>
-        <div><dt>Average</dt><dd id="stat-avg">–</dd></div>
-      </dl>
-      <p class="hint">New plates in <span id="countdown"></span></p>
-    </section>
-    <section id="over" class="result over" hidden>
-      <h2>Out of lives</h2>
-      <p class="big-score" id="over-score">0</p>
-      <p id="over-best" class="hint"></p>
-      <button id="again" class="primary" type="button">Play again</button>
-    </section>
-  </main>
-
-  <footer class="disclaimer">
-    This is a game, not a medical test. Screens show colours differently,
-    so the result says nothing certain about your colour vision.
-  </footer>
-
-  <dialog id="help">
-    <h2>How to play</h2>
-    <p>Every day, everyone gets the same five colour plates. Each plate hides one digit or one letter.</p>
-    <p>Each plate is designed to fool one type of colour blindness: some are red-green, others blue-yellow. Which ones you get is random. The plates also get harder as the round goes on.</p>
-    <p>You get one try per plate. If you can't see anything, tap <strong>I see nothing</strong>.</p>
-    <p><strong>Endless:</strong> an endless stream of plates that keep getting harder. You have three lives. The more you get right, the wilder the background gets.</p>
-    <p class="hint">Letters that look like digits (O, I, S, Z, B …) are left out.</p>
-    <form method="dialog"><button class="primary">Got it</button></form>
-  </dialog>
-
-  <script type="module" src="app.js"></script>
+  <p>This page has moved to <a href="/colorblind/">/colorblind/</a>.</p>
 </body>
 </html>

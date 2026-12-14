@@ -5,10 +5,10 @@ developed. Publishing means copying the current version here, so the public
 site only changes when I decide to.
 
 Usage:
-    python scripts/publish_app.py olkompass fargeblind:fargeblindspill --source ../daily-builds-public
+    python scripts/publish_app.py olkompass colorblind --source ../daily-builds-public
 
 An argument "lab_name:public_name" publishes the app under another path,
-e.g. lab/fargeblind -> sanderbraastad.no/fargeblindspill.
+e.g. lab/myapp -> sanderbraastad.no/my-app.
 
 Only files that are served are copied: tests, scripts, READMEs and package
 files are left out (the same list as .assetsignore in the lab repo).

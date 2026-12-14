@@ -1,70 +1,14 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0a0f" />
-  <title>Runesegl – assemble the seal</title>
-  <meta name="description" content="A puzzle where loose runes are dragged, rotated and snapped together into a whole seal." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Crect x='-50' y='-50' width='100' height='100' rx='20' fill='%230b0a0f'/%3E%3Ccircle r='34' fill='none' stroke='%23e2c27a' stroke-width='6'/%3E%3Cpath d='M0 -22L19 11L-19 11Z' fill='none' stroke='%23e2c27a' stroke-width='5'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <title>Moved to /runeseal/</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="/runeseal/">
+  <meta http-equiv="refresh" content="0; url=/runeseal/">
+  <script>location.replace('/runeseal/' + location.search + location.hash);</script>
 </head>
 <body>
-  <header class="top">
-    <h1>Runesegl</h1>
-    <div class="controls">
-      <label class="visually-hidden" for="set">Choose seal</label>
-      <select id="set">
-        <option value="ring-seal">The Ring Seal (17)</option>
-        <option value="sun-wheel">The Sun Wheel (5, easy)</option>
-        <option value="random">Random seal</option>
-      </select>
-      <button id="shuffle" type="button" title="Shuffle the pieces again">Shuffle</button>
-      <button id="hint" type="button" aria-pressed="false" title="Show the outline of the seal">Outline</button>
-      <button id="solve" type="button" title="Let the seal assemble itself">Solve</button>
-      <button id="sound" type="button" aria-pressed="true" title="Sound on/off">Sound</button>
-    </div>
-  </header>
-
-  <main>
-    <svg id="board" role="application" aria-label="Puzzle board. Drag the runes to the right place in the seal.">
-      <defs>
-        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="7" result="b" />
-          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-        </filter>
-        <radialGradient id="aura">
-          <stop offset="0" stop-color="#e2c27a" stop-opacity="0.16" />
-          <stop offset="1" stop-color="#e2c27a" stop-opacity="0" />
-        </radialGradient>
-      </defs>
-      <circle id="background-aura" r="620" fill="url(#aura)" />
-      <g id="trace"></g>
-      <g id="locked"></g>
-      <g id="free"></g>
-      <g id="handle" style="display: none">
-        <line id="handle-line" />
-        <circle id="handle-knob" r="22" />
-        <path id="handle-arrow" d="M-9 -3A10 10 0 1 1 -3 9M-3 9l1 -8M-3 9l-8 -1" />
-      </g>
-      <circle id="shockwave" r="10" />
-    </svg>
-  </main>
-
-  <footer class="bottom">
-    <span id="info">Drag the runes into place. Rotate with the handle, two fingers, the scroll wheel or Q/E.</span>
-    <span id="status"><span id="counter">0/0</span> · <span id="time">00:00</span></span>
-  </footer>
-
-  <dialog id="done">
-    <p class="done-title">The seal is complete</p>
-    <p id="done-text"></p>
-    <div class="done-buttons">
-      <button id="again" type="button">Play again</button>
-      <button id="new" type="button" class="primary">New random seal</button>
-    </div>
-  </dialog>
-
-  <script type="module" src="app.js"></script>
+  <p>This page has moved to <a href="/runeseal/">/runeseal/</a>.</p>
 </body>
 </html>

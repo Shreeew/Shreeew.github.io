@@ -1,4 +1,4 @@
-// Pure logic for Fargeblind: seeded randomness, glyphs, dot packing, colours
+// Pure logic for Colorblind: seeded randomness, glyphs, dot packing, colours
 // and the daily puzzle. No DOM here, so everything can be tested in Node.
 
 // ---------- Seeded randomness ----------
@@ -266,6 +266,7 @@ export function dayNumber(dateStr) {
 
 // The full puzzle for one date: which characters, and a seed per plate.
 export function dailyPuzzle(dateStr) {
+  // The seed keeps the original name ("fargeblind"), so the daily plates did not change with the rename.
   const rand = mulberry32(hashString(`fargeblind:${dateStr}`));
   const pool = [...ALPHABET];
   const plates = [];
@@ -306,7 +307,7 @@ export function buildPlate({ answer, seed, level, type }) {
 export function shareText(number, results, url) {
   const score = results.filter(Boolean).length;
   const squares = results.map((ok) => (ok ? '🟩' : '🟥')).join('');
-  return `Fargeblind #${number} ${score}/${results.length}\n${squares}${url ? `\n${url}` : ''}`;
+  return `Colorblind #${number} ${score}/${results.length}\n${squares}${url ? `\n${url}` : ''}`;
 }
 
 // ---------- Endless mode ----------

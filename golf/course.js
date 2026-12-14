@@ -1,4 +1,4 @@
-// Pure logic for Dagens runde: seeded randomness, geometry, surfaces and the
+// Pure logic for Daily Round: seeded randomness, geometry, surfaces and the
 // hole builder. No DOM here, so everything can be tested in Node.
 // Units: metres. The y axis points down; holes are played upwards.
 
@@ -333,5 +333,5 @@ export function shareText(number, holes, scores, url) {
   const total = scores.reduce((a, b) => a + b, 0);
   const par = holes.slice(0, scores.length).reduce((a, h) => a + h.par, 0);
   const row = scores.map((s, i) => scoreEmoji(s, holes[i].par)).join('');
-  return `Dagens runde #${number} · ${total} strokes (${formatDiff(total - par)})\n${row}${url ? `\n${url}` : ''}`;
+  return `Daily Round #${number} · ${total} strokes (${formatDiff(total - par)})\n${row}${url ? `\n${url}` : ''}`;
 }

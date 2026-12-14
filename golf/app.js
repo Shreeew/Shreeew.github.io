@@ -51,7 +51,7 @@ function startHole() {
   camera.snap = true;
 
   const daily = mode === 'daily';
-  $('round-title').textContent = daily ? `Dagens runde #${round.number}` : 'Practice';
+  $('round-title').textContent = daily ? `Daily Round #${round.number}` : 'Practice';
   $('reroll').hidden = daily;
   $('hole-name').textContent = daily ? `Hole ${round.index + 1} · ${course.name}` : course.name;
   $('hole-meta').innerHTML = `Par <strong>${course.par}</strong> · <strong>${course.length} m</strong>`;
