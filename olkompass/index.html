@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15110d">
+  <title>Ølkompass</title>
+  <!-- use-credentials: the lab sits behind Cloudflare Access, so the manifest request needs the login cookie. -->
+  <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- The UI text is Norwegian on purpose: the app is for people looking for beer in Oslo. -->
+<body data-mode="lager">
+  <header class="top">
+    <h1>Ølkompass</h1>
+    <div class="mode" role="group" aria-label="Velg drikke">
+      <button type="button" data-mode="lager" aria-pressed="true">Pils</button>
+      <button type="button" data-mode="guinness" aria-pressed="false">Guinness</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="compass-wrap" aria-live="polite">
+      <svg id="compass" viewBox="-160 -160 320 320" role="img" aria-label="Kompass som peker mot valgt bar">
+        <defs>
+          <radialGradient id="dial" cx="0" cy="0" r="150" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="var(--dial-inner)"/>
+            <stop offset="1" stop-color="var(--dial-outer)"/>
+          </radialGradient>
+          <linearGradient id="beer" x1="0" y1="-120" x2="0" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="var(--foam)"/>
+            <stop offset=".18" stop-color="var(--foam)"/>
+            <stop offset=".2" stop-color="var(--beer-light)"/>
+            <stop offset="1" stop-color="var(--beer-dark)"/>
+          </linearGradient>
+        </defs>
+        <circle r="152" fill="none" stroke="var(--brass)" stroke-width="6"/>
+        <circle r="146" fill="url(#dial)"/>
+        <g id="scale"></g>
+        <g id="needle">
+          <path d="M0,-128 L13,-12 L0,0 L-13,-12 Z" fill="url(#beer)" stroke="var(--brass)" stroke-width="1.5"/>
+          <path d="M0,128 L9,12 L0,0 L-9,12 Z" fill="var(--tail)" stroke="var(--brass)" stroke-width="1.5"/>
+          <circle r="11" fill="var(--brass)"/>
+          <circle r="4" fill="var(--dial-outer)"/>
+        </g>
+      </svg>
+      <p id="compass-status" class="status"></p>
+      <button type="button" id="start" class="start">Start kompasset</button>
+    </section>
+
+    <section class="target" id="target">
+      <button type="button" class="arrow" id="prev" aria-label="Forrige bar">‹</button>
+      <div class="target-info">
+        <p class="rank" id="target-rank"></p>
+        <h2 id="target-name">Finner posisjonen din …</h2>
+        <p class="price" id="target-price"></p>
+        <p class="details" id="target-details"></p>
+        <div class="target-actions">
+          <button type="button" id="fav" class="small" aria-pressed="false">☆ Favoritt</button>
+          <button type="button" id="edit-price" class="small guinness-only">Endre pris</button>
+          <button type="button" id="widen" class="small" hidden>Utvid søket</button>
+        </div>
+        <form id="price-form" class="price-form" hidden>
+          <input id="price-input" type="number" inputmode="numeric" min="20" max="400" required placeholder="kr per pint" aria-label="Guinness-pris i kroner">
+          <button type="submit">Lagre</button>
+          <button type="button" id="price-cancel" class="secondary">Avbryt</button>
+        </form>
+      </div>
+      <button type="button" class="arrow" id="next" aria-label="Neste bar">›</button>
+    </section>
+
+
+    <section class="settings">
+      <div class="ranking" role="group" aria-label="Rangering">
+        <button type="button" data-rank="value" aria-pressed="true">Best verdi</button>
+        <button type="button" data-rank="cheapest" aria-pressed="false">Billigst</button>
+        <button type="button" data-rank="nearest" aria-pressed="false">Nærmest</button>
+      </div>
+      <div class="radius-row">
+        <span id="radius-label">Maks avstand</span>
+        <div class="radius" role="group" aria-labelledby="radius-label">
+          <button type="button" data-radius="500" aria-pressed="false">500 m</button>
+          <button type="button" data-radius="1000" aria-pressed="true">1 km</button>
+          <button type="button" data-radius="2000" aria-pressed="false">2 km</button>
+          <button type="button" data-radius="0" aria-pressed="false">Alle</button>
+        </div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="favorites-only"> Bare favoritter</label>
+      <label class="time-value" id="time-value">
+        <span>Tiden din er verdt <strong id="nok-per-min-value">3</strong> kr per gåminutt</span>
+        <input type="range" id="nok-per-min" min="0" max="15" step="0.5" value="3">
+      </label>
+    </section>
+
+    <section class="list">
+      <h3>Toppliste</h3>
+      <ol id="top-list"></ol>
+    </section>
+
+    <section class="guinness-register" id="register">
+      <h3>Har du funnet en Guinness?</h3>
+      <p>Mangler puben i lista? Står du der, kan du lagre den her med prisen for en pint. Den lagres bare på denne telefonen.</p>
+      <form id="register-form">
+        <input name="name" required placeholder="Navn på puben" autocomplete="off">
+        <input name="price" required type="number" inputmode="numeric" min="20" max="400" placeholder="Pris (kr, 0,5 l)">
+        <button type="submit">Lagre her</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p id="source"></p>
+    <p>Pilspriser fra <a href="https://www.pilsguiden.no" rel="noopener">pilsguiden.no</a>, Guinness-priser fra <a href="https://www.theguinnessmap.com/best-guinness-in/city/oslo" rel="noopener">The Guinness Map</a>, adresser geokodet med Kartverkets adresse-API. Drikk ansvarlig.</p>
+  </footer>
+
+  <script src="ranking.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
