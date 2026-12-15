@@ -1,8 +1,11 @@
 import {
-  FRINGE, MAX_STROKES, formatDiff, localDateString, mulberry32, scoreEmoji, scoreName, shareText, slopeAt, surfaceAt, tierAt,
+  FRINGE, MAX_STROKES, formatDiff, hashString, localDateString, mulberry32, scoreEmoji, scoreName, shareText, slopeAt, surfaceAt, tierAt,
 } from './course.js';
 import { HOLES, ROUND_LENGTH, dailyRound, getHole } from './holes.js';
-import { DT, HOLE_RADIUS, LIE, expectedDistance, isPutt, simulateShot } from './physics.js';
+import {
+  CLUBS, DT, HOLE_RADIUS, LIE, SHOTS, SPINS, canUseClub, clubById, flight, isPutt, lieFactor, noiseFrom, shotById,
+  simulateShot, spread, suggestClub,
+} from './physics.js';
 
 const $ = (id) => document.getElementById(id);
 const STATS_KEY = 'golf:round-stats';
@@ -33,6 +36,7 @@ let play; // { ball, strokes, trail, paths, done, holed }
 let phase = 'aim'; // 'aim' | 'flying' | 'hole-done' | 'round-done'
 let shot = null; // the shot being animated
 const aim = { angle: 0, power: 0.5, visible: false };
+const sel = { club: 'driver', shot: 'normal', spin: 'none' }; // chosen club, shot type and spin
 let drag = null;
 
 function freshPlay(c) {
@@ -49,6 +53,7 @@ function startHole() {
   aim.angle = angleToHole();
   aim.power = 0.5;
   camera.snap = true;
+  resetSelection();
 
   const daily = mode === 'daily';
   $('round-title').textContent = daily ? `Daily Round #${round.number}` : 'Practice';
@@ -114,12 +119,60 @@ function renderScorecard() {
   $('round-score').textContent = done ? formatDiff(diff) : '';
 }
 
+// ---------- Club, shot type and spin ----------
+
+// What actually gets hit: on the green it is always the putter, and the
+// shot type and spin only matter for full shots.
+function currentShot() {
+  if (clubById(sel.club).putter) return { club: 'putter', shot: 'normal', spin: 'none' };
+  return { ...sel };
+}
+
+// Before each shot: suggest a club for the distance, back to a normal shot.
+function resetSelection() {
+  sel.club = suggestClub(ballSurface(), distToHole());
+  sel.shot = 'normal';
+  sel.spin = 'none';
+  renderControls();
+}
+
+function choice(list, current, onPick, label, extra = () => '') {
+  return list.map((item) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(item.id === current));
+    b.innerHTML = `${label(item)}${extra(item)}`;
+    b.title = item.name;
+    b.addEventListener('click', () => { onPick(item.id); renderControls(); if (aim.visible) status(aimText()); requestDraw(); });
+    return b;
+  });
+}
+
+function renderControls() {
+  const surface = ballSurface();
+  const putting = clubById(sel.club).putter;
+  const clubs = choice(CLUBS, sel.club, (id) => { sel.club = id; }, (c) => `<b>${c.short}</b>`,
+    (c) => (c.putter ? '<small>putt</small>' : `<small>${Math.round(c.carry * lieFactor(c, surface))} m</small>`));
+  clubs.forEach((b, i) => { b.disabled = !canUseClub(CLUBS[i], surface); });
+  $('clubs').replaceChildren(...clubs);
+  const shots = choice(SHOTS, sel.shot, (id) => { sel.shot = id; }, (t) => t.name);
+  const spins = choice(SPINS, sel.spin, (id) => { sel.spin = id; }, (t) => t.name);
+  for (const b of [...shots, ...spins]) b.disabled = putting;
+  $('shots').replaceChildren(...shots);
+  $('spins').replaceChildren(...spins);
+}
+
 // ---------- Shooting ----------
 
 function shoot(angle, power) {
-  if (phase !== 'aim' || power < 0.02) return;
+  if (phase !== 'aim' || power < (isPutt(ballSurface()) ? 0.0005 : 0.02)) return;
   const from = { ...play.ball };
-  const result = simulateShot(course, from, angle, power);
+  // The miss for this stroke comes from the date, the hole and the stroke
+  // number, so everyone gets the same luck on the same shot.
+  const seed = mode === 'daily'
+    ? hashString(`golf-spread:${today}:${course.id}:${play.strokes}`)
+    : Math.floor(Math.random() * 2 ** 32);
+  const result = simulateShot(course, from, angle, power, { ...currentShot(), noise: noiseFrom(mulberry32(seed)) });
   play.strokes += 1;
   phase = 'flying';
   aim.visible = false;
@@ -150,7 +203,8 @@ function finishShot() {
   } else {
     play.ball = result.end;
     play.trail.push(result.surface);
-    status(afterShotText(result.surface));
+    const odd = { plug: 'Plugged! It stopped dead where it landed. ', kick: 'Bad kick! It hit something hard and bounced off sideways. ' };
+    status((odd[result.event] ?? '') + afterShotText(result.surface));
   }
 
   if (play.holed || play.strokes >= MAX_STROKES) {
@@ -168,6 +222,7 @@ function finishShot() {
   } else {
     phase = 'aim';
     aim.angle = angleToHole();
+    resetSelection();
   }
   persist();
   updateHud();
@@ -355,6 +410,7 @@ const toScreen = (x, y) => [(x - camera.cx) * camera.scale + view.w / 2, (y - ca
 // ---------- Static course image ----------
 
 const PX_PER_M = 3;
+const MAX_PUTT_M = 25;
 const COLORS = {
   out: '#456b30', rough: '#5e8b40', fairway: '#79ad4c', fairwayStripe: '#84b856', fringe: '#6ea445',
   green: '#95cf69', greenLight: '#a6da7b', sand: '#eadcb0', sandRim: '#c8b37d', water: '#3f86b8',
@@ -529,6 +585,7 @@ function draw() {
   // Screen space: things that keep a readable pixel size at any zoom.
   drawHoleAndFlag(s);
   if (phase === 'aim' && aim.visible) drawAim(s);
+  drawCancelZone();
   drawBall(s);
 }
 
@@ -573,7 +630,7 @@ function drawGreen(s) {
         const ox = (Math.floor((y - g.y) / step) % 2) * step / 2;
         const slope = slopeAt(course, x + ox, y);
         const m = Math.hypot(slope.x, slope.y);
-        ctx.strokeStyle = `rgb(40 80 30 / ${Math.min(0.85, 0.25 + m * 0.6)})`;
+        ctx.strokeStyle = `rgb(40 80 30 / ${Math.min(0.85, 0.3 + m * 1.2)})`;
         const size = m > 0.8 ? 0.8 : 0.5;
         ctx.save();
         ctx.translate(x + ox, y);
@@ -649,11 +706,17 @@ function drawBall(s) {
 function drawAim(s) {
   const [bx, by] = toScreen(play.ball.x, play.ball.y);
   const surface = ballSurface();
-  const dist = expectedDistance(surface, aim.power);
+  const opts = currentShot();
+  const putt = isPutt(surface);
+  const f = flight(surface, aim.power, opts);
+  const dist = putt ? MAX_PUTT_M * aim.power : f.carry;
+  const curve = putt ? 0 : f.curve;
   const dx = Math.cos(aim.angle);
   const dy = Math.sin(aim.angle);
-  const ex = bx + dx * dist * s;
-  const ey = by + dy * dist * s;
+  // Point at share t of the flight: forward along the aim, curving sideways
+  // with t² (a constant sideways push, like the physics).
+  const at = (t) => [bx + (dx * dist * t - dy * curve * t * t) * s, by + (dy * dist * t + dx * curve * t * t) * s];
+  const [ex, ey] = at(1);
 
   if (drag) {
     // The "rubber band" from where you pressed to your finger.
@@ -669,12 +732,14 @@ function drawAim(s) {
   ctx.lineWidth = 2;
   ctx.setLineDash([6, 6]);
   ctx.beginPath();
-  ctx.moveTo(bx, by);
-  ctx.lineTo(ex, ey);
+  for (let i = 0; i <= 24; i++) {
+    const [x, y] = at(i / 24);
+    if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+  }
   ctx.stroke();
   ctx.setLineDash([]);
 
-  if (isPutt(surface)) {
+  if (putt) {
     const head = 8;
     ctx.fillStyle = '#fff';
     ctx.beginPath();
@@ -682,11 +747,23 @@ function drawAim(s) {
     ctx.lineTo(ex - dy * head * 0.6, ey + dx * head * 0.6);
     ctx.lineTo(ex + dy * head * 0.6, ey - dx * head * 0.6);
     ctx.fill();
-  } else {
-    ctx.beginPath();
-    ctx.arc(ex, ey, Math.max(6, 4 * s), 0, 2 * Math.PI);
-    ctx.stroke();
+    return;
   }
+  // The spread: an ellipse about 1.5 standard deviations wide, so most
+  // shots land inside it.
+  const sp = spread(surface, aim.power, opts);
+  const across = Math.max(5, 1.5 * sp.angle * dist * s);
+  const along = Math.max(5, 1.5 * sp.carry * dist * s);
+  const [px, py] = at(0.98);
+  ctx.fillStyle = 'rgb(255 255 255 / 0.15)';
+  ctx.beginPath();
+  ctx.ellipse(ex, ey, along, across, Math.atan2(ey - py, ex - px), 0, 2 * Math.PI);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#fff';
+  ctx.beginPath();
+  ctx.arc(ex, ey, 2.5, 0, 2 * Math.PI);
+  ctx.fill();
 }
 
 // ---------- Main loop ----------
@@ -723,44 +800,95 @@ function dragToPower(t, putt) {
 
 function aimText() {
   const surface = ballSurface();
-  const d = Math.round(expectedDistance(surface, aim.power));
-  return isPutt(surface)
-    ? `Power ${Math.round(aim.power * 100)} % · rolls about ${d} m`
-    : `Power ${Math.round(aim.power * 100)} % · about ${d} m in the air`;
+  const pct = `${Math.round(aim.power * 100)} %`;
+  if (isPutt(surface)) {
+    const m = MAX_PUTT_M * aim.power;
+    return `Putter · rolls about ${m < 3 ? m.toFixed(1) : Math.round(m)} m on the flat`;
+  }
+  const o = currentShot();
+  const d = Math.round(flight(surface, aim.power, o).carry);
+  const extras = [o.shot !== 'normal' && shotById(o.shot).name, o.spin !== 'none' && SPINS.find((x) => x.id === o.spin).name]
+    .filter(Boolean).map((x) => ` · ${x}`).join('');
+  return `${clubById(o.club).name}${extras} · ${pct} · about ${d} m carry`;
+}
+
+// Cancelling a shot: drag back into the circle where you pressed and let
+// go, press Escape, or put a second finger down.
+const CANCEL_RADIUS = 26;
+
+function cancelDrag() {
+  if (!drag) return;
+  drag = null;
+  aim.visible = false;
+  status('Shot cancelled.');
+  requestDraw();
 }
 
 canvas.addEventListener('pointerdown', (e) => {
+  if (drag) { cancelDrag(); return; } // second finger
   if (phase !== 'aim') return;
   const r = canvas.getBoundingClientRect();
-  drag = { x0: e.clientX - r.left, y0: e.clientY - r.top, x: e.clientX - r.left, y: e.clientY - r.top };
+  drag = { x0: e.clientX - r.left, y0: e.clientY - r.top, x: e.clientX - r.left, y: e.clientY - r.top, id: e.pointerId };
   canvas.setPointerCapture(e.pointerId);
+  requestDraw();
 });
 
 canvas.addEventListener('pointermove', (e) => {
-  if (!drag) return;
+  if (!drag || e.pointerId !== drag.id) return;
   const r = canvas.getBoundingClientRect();
   drag.x = e.clientX - r.left;
   drag.y = e.clientY - r.top;
   const vx = drag.x0 - drag.x;
   const vy = drag.y0 - drag.y;
   const len = Math.hypot(vx, vy);
-  if (len < 5) { aim.visible = false; requestDraw(); return; }
+  if (len < CANCEL_RADIUS) {
+    aim.visible = false;
+    if (drag.moved) status('Let go here to cancel the shot.');
+    requestDraw();
+    return;
+  }
+  drag.moved = true;
   aim.angle = Math.atan2(vy, vx);
-  aim.power = dragToPower(len / maxDrag(), isPutt(ballSurface()));
+  aim.power = dragToPower((len - CANCEL_RADIUS) / maxDrag(), isPutt(ballSurface()));
   aim.visible = true;
   status(aimText());
   requestDraw();
 });
 
-function endDrag() {
-  if (!drag) return;
-  const fire = aim.visible;
+function endDrag(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (!aim.visible) { if (drag.moved) cancelDrag(); else { drag = null; requestDraw(); } return; }
   drag = null;
-  if (fire) shoot(aim.angle, aim.power);
-  else requestDraw();
+  shoot(aim.angle, aim.power);
 }
 canvas.addEventListener('pointerup', endDrag);
-canvas.addEventListener('pointercancel', () => { drag = null; aim.visible = false; requestDraw(); });
+canvas.addEventListener('pointercancel', cancelDrag);
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drag) cancelDrag(); });
+
+// The cancel circle where the drag started.
+function drawCancelZone() {
+  if (!drag) return;
+  const inside = !aim.visible;
+  ctx.fillStyle = inside ? 'rgb(217 71 59 / 0.85)' : 'rgb(0 0 0 / 0.25)';
+  ctx.strokeStyle = 'rgb(255 255 255 / 0.8)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(drag.x0, drag.y0, CANCEL_RADIUS, 0, 2 * Math.PI);
+  ctx.fill();
+  ctx.stroke();
+  const k = 7;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(drag.x0 - k, drag.y0 - k); ctx.lineTo(drag.x0 + k, drag.y0 + k);
+  ctx.moveTo(drag.x0 + k, drag.y0 - k); ctx.lineTo(drag.x0 - k, drag.y0 + k);
+  ctx.stroke();
+}
+
+function cycle(list, key, step) {
+  const i = list.findIndex((x) => x.id === sel[key]);
+  sel[key] = list[(i + step + list.length) % list.length].id;
+  renderControls();
+}
 
 canvas.addEventListener('keydown', (e) => {
   if (phase !== 'aim') return;
@@ -770,13 +898,17 @@ canvas.addEventListener('keydown', (e) => {
     ArrowRight: () => { aim.angle += (step * Math.PI) / 180; },
     ArrowUp: () => { aim.power = Math.min(1, aim.power + 0.01 * step); },
     ArrowDown: () => { aim.power = Math.max(0.02, aim.power - 0.01 * step); },
+    q: () => cycle(CLUBS.filter((c) => canUseClub(c, ballSurface())), 'club', -1),
+    e: () => cycle(CLUBS.filter((c) => canUseClub(c, ballSurface())), 'club', 1),
+    s: () => cycle(SHOTS, 'shot', 1),
+    b: () => cycle(SPINS, 'spin', 1),
     ' ': () => shoot(aim.angle, aim.power),
     Enter: () => shoot(aim.angle, aim.power),
   };
-  if (!keys[e.key]) return;
+  if (!keys[e.key.length === 1 ? e.key.toLowerCase() : e.key]) return;
   e.preventDefault();
   aim.visible = true;
-  keys[e.key]();
+  keys[e.key.length === 1 ? e.key.toLowerCase() : e.key]();
   if (phase === 'aim') status(aimText());
   requestDraw();
 });
