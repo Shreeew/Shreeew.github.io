@@ -157,7 +157,7 @@ export function buildHole(template, seed, { mirror = false } = {}) {
     };
     if (!spec.slope) {
       const a = rand() * 2 * Math.PI;
-      const m = between(0.1, 0.4);
+      const m = between(0.05, 0.22); // gentle: on a fast green a steeper tilt would never let the ball stop
       course.slope = { x: Math.cos(a) * m, y: Math.sin(a) * m };
     }
     course.hole = spec.pin ? course.hole : pickPin(course, rand);

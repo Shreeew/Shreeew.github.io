@@ -126,7 +126,7 @@ export const TEMPLATES = [
       const front = { x: -axis.y, y: axis.x }; // points front-left
       return {
         par: 3, path, green: g, wind: [1, 6],
-        slope: { x: -axis.x * 0.45, y: -axis.y * 0.45 }, // runs away to the back-left
+        slope: { x: -axis.x * 0.22, y: -axis.y * 0.22 }, // runs away to the back-left
         fairways: [{ halfWidth: 9, points: [{ x: g.x + axis.x * 30, y: g.y + 42 }, { x: g.x + axis.x * 12, y: g.y + axis.y * 12 }] }],
         bunkers: [
           { x: g.x + front.x * (g.ry + FRINGE + 4) - axis.x * 6, y: g.y + front.y * (g.ry + FRINGE + 4) - axis.y * 6, rx: 11, ry: 3.8, rot },
@@ -200,7 +200,7 @@ export const TEMPLATES = [
       for (let x = -130; x <= 130; x += 26) river.push({ x: g.x + x, y: g.y - g.ry - between(16, 20) });
       return {
         par: 3, path, green: g, wind: [2, 8], treeDensity: 0.4,
-        slope: { x: between(-0.1, 0.1), y: between(0.5, 0.6) },
+        slope: { x: between(-0.04, 0.04), y: between(0.22, 0.26) },
         creeks: [{ halfWidth: 8, points: river }],
         bunkers: [
           { x: g.x + g.rx * 0.5, y: g.y + g.ry + FRINGE + 2.5, rx: 3.5, ry: 3, rot: 0 }, // the deep one in front

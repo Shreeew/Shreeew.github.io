@@ -63,16 +63,27 @@
     </section>
   </main>
 
+  <div class="controls">
+    <div id="clubs" class="clubs" role="group" aria-label="Club"></div>
+    <div class="shot-row">
+      <div id="shots" class="chips" role="group" aria-label="Shot type"></div>
+      <div id="spins" class="chips" role="group" aria-label="Spin"></div>
+    </div>
+  </div>
+
   <p id="status" class="status" aria-live="polite"></p>
 
   <dialog id="help">
     <h2>How to play</h2>
     <p>Every day, everyone gets the same nine-hole round (par 36). The holes are inspired by famous golf holes around the world, like the island green at Sawgrass and the Road Hole at St Andrews. Get round in as few strokes as you can.</p>
-    <p><strong>Hit:</strong> press anywhere on the course, drag back and let go, like a slingshot. The further you drag, the harder you hit. The dotted line shows roughly where the ball will land.</p>
+    <p><strong>Hit:</strong> press anywhere on the course, drag back and let go, like a slingshot. The further you drag, the harder you hit. The dotted line shows roughly where the ball will land. <strong>Changed your mind?</strong> Drag back into the ✕ circle where you pressed and let go (or press Escape).</p>
+    <p><strong>Clubs:</strong> each club has a maximum carry (shown under it), and your drag picks a share of that. The game suggests a club for the distance, but you can pick another. The driver only works from the tee and fairway; on the green you always putt.</p>
+    <p><strong>Shot types:</strong> a <em>stinger</em> flies low under the wind and runs; a <em>flop</em> goes high and short and lands soft; a <em>draw</em> curves left and a <em>fade</em> right; a <em>chip &amp; run</em> stays low and rolls. <strong>Backspin</strong> makes the ball stop fast and can pull it back on the green, wedges spin the most. <strong>Topspin</strong> makes it run.</p>
+    <p><strong>Spread:</strong> shots don't go exactly where you aim. The ring shows where most of them land: bigger with long clubs, full swings, bad lies and tricky shots. Everyone gets the same luck on the same stroke of the day.</p>
     <p><strong>The lie matters:</strong> from the rough the ball goes 80 % as far, from sand only 55 %. Water and out of bounds cost one penalty stroke, and you hit again from the same spot.</p>
     <p><strong>Wind</strong> (the arrow at the top right) pushes the ball while it is in the air. <strong>Trees</strong> stop low balls. <strong>The green</strong> slopes a little; the arrows show which way the ball breaks. Dark bands are steep edges between two tiers.</p>
     <p><strong>Practice</strong> gives you a random hole from the collection of 81, as many as you like.</p>
-    <p class="hint">Keyboard: the arrow keys aim and set the power, space hits.</p>
+    <p class="hint">Keyboard: the arrow keys aim and set the power, Q/E change club, S changes shot type, B changes spin, space hits.</p>
     <form method="dialog"><button class="primary">Got it</button></form>
   </dialog>
 
